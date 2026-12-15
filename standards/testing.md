@@ -1,37 +1,31 @@
 # Testing Standards
 
-## Status
+## Current CI baseline
 
-The backend now has a local GitHub Actions workflow and JaCoCo configuration. The requested policy is: every executed test must pass, migration integration tests must execute without skips, and coverage of added/modified executable Java lines must be strictly greater than 85%. GitHub workflow activation and required branch protection remain pending until the workflow is pushed and the check is registered. Other project-wide testing policies remain **TBD**.
+Backend and frontend GitHub Actions are configured and have run successfully on main after TUTOR-5. Tests must pass; coverage of changed executable source lines must be strictly greater than 85% for each affected application. Exactly 85% fails; no changed executable lines are N/A. Verify actual workflow results for the reviewed revision. Required branch protection configuration remains unverified.
 
-Backend CI uses Java 21, the Maven Wrapper `clean verify`, and a fresh PostgreSQL 17 service. SQL migrations are verified through Flyway/JDBC tests, not a Java coverage percentage. The changed-code metric is weighted by executable line count; exactly 85% fails, missing coverage for changed Java files fails, and no changed executable lines are reported as N/A. JaCoCo HTML/XML, changed-code summaries and Surefire reports are retained as workflow artifacts.
+| Area | Current checks | Evidence and commands |
+| --- | --- | --- |
+| Backend | Java 21, Maven Wrapper, PostgreSQL 17 service, JaCoCo changed Java line coverage; integration tests must not be skipped | [CI guide](https://github.com/ndphon1003/tutor_backend/blob/main/docs/ci.md), [workflow](https://github.com/ndphon1003/tutor_backend/blob/main/.github/workflows/backend-ci.yml) |
+| Database | Flyway/JDBC migration and JPA/HTTP integration tests on isolated PostgreSQL; no SQL line-coverage metric | [Migration verification](https://github.com/ndphon1003/tutor_backend/blob/main/docs/database-migrations.md); local PowerShell: `.\scripts\verify-migrations.ps1` |
+| Frontend | Angular/Vitest tests, changed executable source line coverage, production browser/server build and prerender | [CI guide](https://github.com/ndphon1003/tutor_frontend/blob/main/docs/ci.md), [workflow](https://github.com/ndphon1003/tutor_frontend/blob/main/.github/workflows/frontend-ci.yml); `npm run test:ci`, `npm run build` |
 
-See `tutor_backend/docs/ci.md` and `.github/workflows/backend-ci.yml` for implementation, comparison-base rules, local verification and merge-protection setup. This configuration has no Supabase/production credentials and does not deploy database changes.
+Use repository CI guides for comparison bases, exact coverage commands and artifact reports. Backend CI has no Supabase production credentials and does not deploy migrations. Passing automated checks do not establish browser acceptance or live deployment.
 
-Do not assume framework defaults are accepted project standards. Verify the current test setup in `tutor-frontend` and `tutor-backend`.
+## Verification evidence
+
+Report the repository/ref or commit, environment, checks actually run, result, and important gaps. Distinguish failed, skipped, not run and unavailable checks. Do not claim a coverage threshold is satisfied without a measured result. Use the changed-code coverage policy in the current workflow rather than assuming full-project coverage is the same measure.
 
 ## To be defined
 
 | Area | Open decision |
 | --- | --- |
-| Backend | Unit, integration, repository, API, and security testing approach |
-| Frontend | Unit, component, SSR/SSG, accessibility, and end-to-end testing approach |
-| Database | Migration, schema, repository, and integration testing approach to be defined with the planned MVP schema ticket |
+| Backend / Database | Additional unit, repository, API, security and integration testing conventions |
+| Frontend | Additional component, SSR, accessibility and end-to-end testing requirements |
 | API | Contract and compatibility testing |
-| Payments | Provider sandbox and failure-path testing |
+| Payments (post-MVP) | Provider sandbox and failure-path testing |
 | AI matching | Evaluation data, quality measures, and regression testing |
-| AI CV review | Contact-data detection, obfuscation, OCR/QR extraction, false positives, fail-safe behavior, and sanitized-copy review |
-| CI | Required checks and merge gates |
-| Coverage | Measurement tools and thresholds |
+| AI CV review | Contact-data detection, obfuscation, OCR/QR extraction, false positives, fail-safe behavior and sanitized-copy review |
+| CI | Required branch protection and release gates beyond current workflows |
 
-## Minimum documentation expectation
-
-When testing standards are accepted, record:
-
-- Which behaviors require tests
-- Approved tools and commands
-- Test naming and placement
-- Required CI checks
-- Test-data and environment handling
-- Ownership of flaky-test resolution
-
+Document accepted testing requirements, test naming/placement, data/environment handling and ownership of flaky-test resolution as decisions are made.

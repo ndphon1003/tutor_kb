@@ -19,7 +19,7 @@ The product serves two customer groups using separate account types:
 
 A customer account cannot be both types. There is no separate Parent role or Parent account type. A student may register directly as a Tutor Seeker without being attached to a parent account.
 
-Parents may use the product as Tutor Seekers, but parenthood does not create a distinct system role. Administrators support platform operation but are not currently identified as a customer group; the administrator identity model remains **TBD**.
+Parents may use the product as Tutor Seekers, but parenthood does not create a distinct system role. Administrators support platform operation but are not currently identified as a customer group; administrators use the shared identity with a single `ADMIN` role and no customer profile. See [User](../domain/user.md).
 
 A Tutor Seeker may look for a tutor for any tutoring need, regardless of who will receive the tutoring. The MVP does not require the intended learner or the relationship between the searcher and learner to be modeled.
 
@@ -72,6 +72,8 @@ Confirmed tutor-profile fields, search filters, list content, and detail content
 AI conversation history and past recommendation results are not stored in the MVP. Only temporary context for the active conversation is maintained.
 
 ## Authentication boundary
+
+The following describes confirmed MVP requirements. TUTOR-5 implements local registration and JWT/session authentication, but activation OTP and password recovery remain unimplemented. See [Authentication contract](../api/authentication.md).
 
 Tutor Seekers must sign in to use tutor discovery in the MVP, including tutor search, tutor list/search-results, tutor details, and AI-assisted tutor recommendations. Authentication also enables learning history to be retained for the account.
 

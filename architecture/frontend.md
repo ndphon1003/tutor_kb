@@ -82,7 +82,7 @@ Feature-specific services, models, and state should remain inside their feature 
 - Accessibility targets
 - Styling and design-system rules
 - Long-term SSR, prerendering, and client-rendering eligibility by route
-- Frontend test-level requirements, coverage expectations, and CI gates
+- Additional frontend test-level requirements beyond the current [CI and coverage policy](../standards/testing.md)
 - Upgrade and browser-support policy
 
 See [frontend conventions](../standards/frontend-conventions.md).

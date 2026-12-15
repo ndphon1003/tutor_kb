@@ -36,7 +36,7 @@ No new account lockout or rate-limit business rule is implemented. Error bodies 
 
 Once decided, this page should contain:
 
-- The canonical error envelope, if one is adopted
+- Extensions to the existing shared error envelope, when approved
 - A mapping from error categories to HTTP behavior
 - Rules for separating safe public details from internal diagnostics
 - Verified examples

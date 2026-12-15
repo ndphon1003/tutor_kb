@@ -36,7 +36,7 @@ For every documentation change:
 3. Label unresolved information `TBD` or `To be defined`.
 4. Add or link an ADR when rationale and trade-offs need a durable record.
 5. Check relative links, Markdown rendering, and Mermaid syntax.
-6. Review related pages for contradictions.
+6. Review related pages for contradictions, remove superseded statements and resolved TBDs, and distinguish accepted requirements from source implementation and verification.
 
 Jira is planned to be configured next; this workflow is not active yet.
 

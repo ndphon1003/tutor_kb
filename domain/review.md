@@ -6,7 +6,7 @@
 
 No review feature implementation is confirmed by this page.
 
-**TUTOR-4 decisions:** Valid reviews publish immediately, including edits. Rating summaries use the arithmetic mean and count of stored reviews, with an absent average when no reviews exist; display rounding is deferred. Local migrations enforce integer stars and one review per pair, with a matching accepted-connection reference. Feature authorization/publication services and live deployment remain pending. See [Database schema](../database/schema.md).
+Local TUTOR-4 migrations enforce integer stars and one review per pair, with a matching accepted-connection reference. Feature authorization/publication services and live deployment remain pending. See [Database schema](../database/schema.md).
 
 ## Scope
 
@@ -29,15 +29,16 @@ Published ratings are displayed on Tutor list and detail views and can be used a
 - The Tutor Seeker edits the existing review instead of creating an additional review for the same Tutor.
 - Updating a review changes its rating and optional text without increasing the Tutor's review count.
 
+## Confirmed publication and aggregation
+
+Valid reviews publish immediately, including edits. Rating summaries use the arithmetic mean and count of stored reviews; no reviews means no average. Display rounding remains TBD.
+
 ## To be defined
 
-- Relationship to completed sessions or payments
-- Editing, deletion, and response behavior
-- Visibility, moderation, and reporting
-- Aggregation and display rules
+- Deletion, responses, reporting and later moderation behavior
 - Abuse prevention and audit requirements
-
-The TUTOR-4 mean/count and immediate-publication decisions above supersede the former aggregation/visibility TBDs. Deletion, responses, reporting and later moderation behavior remain unresolved.
+- Rating display rounding
+- Relationship to post-MVP sessions or payments
 
 ## Related domains
 

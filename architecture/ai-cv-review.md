@@ -2,7 +2,7 @@
 
 ## Status
 
-**Confirmed:** AI performs automated pre-validation of Tutor CVs. An administrator remains responsible for final approval before a CV or Tutor profile becomes public.
+**Confirmed MVP target, not implemented:** AI performs automated pre-validation of Tutor CVs. An administrator remains responsible for final approval before publication. TUTOR-4 provides CV metadata and foundational manual-review states only; AI-specific data and review services are deferred. See [Tutor approval lifecycle](../domain/tutor.md#approval-lifecycle).
 
 The AI provider, model, prompts, confidence thresholds, file-processing libraries, and storage provider are **TBD**.
 
