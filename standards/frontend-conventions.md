@@ -4,7 +4,7 @@
 
 **Confirmed:** `tutor-frontend` currently resolves Angular Core, CLI, and SSR to 22.2.2; TypeScript to 6.0.3; RxJS to 7.8.2; and Vitest to 5.0.4. It uses SCSS and a hybrid feature-based structure of `core`, `shared`, `layouts`, and `features`.
 
-The project declares npm 11.12.1 and Node.js 24.15.0. Angular server output, client hydration, and prerendering for all current routes are configured.
+The project declares npm 11.12.1 and Node.js 24.15.0. Angular server output and client hydration are configured. `/account` is client-rendered; the wildcard route is prerendered. See [Frontend architecture](../architecture/frontend.md).
 
 ## Placement rules
 
@@ -44,6 +44,6 @@ These observations describe the current implementation. They do not establish a 
 - Accessibility and browser support targets
 - Long-term SSR, prerendering, client-rendering, and hydration rules
 - Formatting and linting conventions
-- Unit, component, SSR, accessibility, and end-to-end test requirements and quality gates
+- Additional unit, component, SSR, accessibility and end-to-end test requirements beyond [current CI gates](testing.md)
 - Framework and dependency upgrade policy
 

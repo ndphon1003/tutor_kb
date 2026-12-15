@@ -4,13 +4,13 @@
 
 **Confirmed product scope:** Tutor is a customer account type. Tutor search, tutor list/search-results, tutor details, and AI-assisted tutor recommendations are required MVP capabilities for the Vietnamese market.
 
-No tutor profile or discovery feature implementation is confirmed by this page.
+Tutor registration creates an incomplete draft profile. Profile editing, approval and discovery services/screens remain unimplemented.
 
 **TUTOR-4 foundation:** Local migrations now represent profile data, VND-per-hour rate ranges, recurring weekly availability, CV versions and manual administrator approval. AI review persistence is deferred. The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`, with submission/re-review moving directly to administrator review. The eventual AI lifecycle below remains future integration work. See [Database schema](../database/schema.md) for the implemented persistence boundary; live deployment and feature services are pending.
 
 ## Scope
 
-This page is the future source of truth for tutor-specific concepts. It does not yet define a profile schema or discovery behavior.
+This page owns tutor-specific product requirements. The implemented persistence model is described in [Database schema](../database/schema.md).
 
 ## Confirmed profile information
 
@@ -33,7 +33,7 @@ A tutor profile contains the following information:
 | Phone number | Required; not SMS-verified in the MVP | Private before connection; available to the connected Tutor Seeker after acceptance |
 | Curriculum vitae (CV) | Required | Public on an approved tutor detail profile after administrator review |
 
-Before approval, AI performs automated pre-validation and an administrator verifies that the public CV contains no phone number, email address, Zalo identifier, social-media handle, personal website, or other contact channel. A CV containing contact information must not be published. The original remains private; only an administrator-approved sanitized copy is public. See [AI-Assisted CV Review](../architecture/ai-cv-review.md).
+In the confirmed MVP target, before approval, AI performs automated pre-validation and an administrator verifies that the public CV contains no phone number, email address, Zalo identifier, social-media handle, personal website, or other contact channel. A CV containing contact information must not be published. The original remains private; only an administrator-approved sanitized copy is public. See [AI-Assisted CV Review](../architecture/ai-cv-review.md).
 
 Exact file formats, file-size limits, replacement, retention, and third-party AI-processing rules remain **TBD**.
 
@@ -68,7 +68,25 @@ Filter operators, sorting, pagination, default ranking, empty-state behavior, an
 
 Only administrator-approved tutor profiles appear publicly or in tutor discovery. Approved profiles display a verification badge. Verification status is therefore not exposed as a search filter.
 
-## Confirmed approval lifecycle
+## Approval lifecycle
+
+### Current persistence foundation (TUTOR-4)
+
+The stored states are `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED` and `SUSPENDED`. The foundation's intended manual submission/re-review path moves directly to `PENDING_ADMIN_REVIEW`. Approval services are not implemented; the diagram is a design supported by the stored states, not a runtime claim.
+
+```mermaid
+stateDiagram-v2
+    [*] --> DRAFT
+    DRAFT --> PENDING_ADMIN_REVIEW: Submit
+    PENDING_ADMIN_REVIEW --> APPROVED: Admin approves
+    PENDING_ADMIN_REVIEW --> REJECTED: Admin rejects
+    APPROVED --> PENDING_ADMIN_REVIEW: Important professional information changes
+    APPROVED --> SUSPENDED: Admin suspends
+```
+
+### Confirmed MVP target (AI integration pending)
+
+The following target includes `AI_REVIEW` and `CHANGES_REQUIRED`, which are not represented in the current backend enum or persistence foundation. Integrating AI requires a reviewed design for additional states and review data.
 
 ```mermaid
 stateDiagram-v2
@@ -93,26 +111,20 @@ stateDiagram-v2
 | `REJECTED` | Hidden |
 | `SUSPENDED` | Hidden |
 
-Changing a CV, qualification, certificate, achievement, teaching experience, or other important professional information on an approved profile returns it to `AI_REVIEW`. Because only `APPROVED` profiles are public, the profile is hidden throughout automated and administrator re-review.
+In the AI-assisted target, changing a CV, qualification, certificate, achievement, teaching experience, or other important professional information on an approved profile returns it to `AI_REVIEW`. Because only `APPROVED` profiles are public, the profile is hidden throughout automated and administrator re-review.
 
 Rejection reasons, resubmission rules, suspension reasons, appeal behavior, review time targets, and which additional field changes trigger re-review remain **TBD**.
 
 ## To be defined
 
-- Relationship between a user and a tutor profile
-- CV upload format, retention period, and approved AI provider
-- Subjects, skills, qualifications, and verification
-- Availability and location representation
-- Pricing or rate representation
-- Profile visibility and lifecycle
-- Discovery sorting and ranking
-- Tutor eligibility rules
-- AI-assisted matching inputs and outputs
-- Online versus in-person tutoring representation
-- In-person location and travel-distance rules
-- Administrator approval workflow and verification evidence
+- CV upload formats, size, retention, storage and AI provider
+- Approved subject, grade and location catalog datasets and versions
+- Discovery filtering, sorting, pagination and ranking details
+- In-person travel-distance rules
+- Review evidence, rejection/resubmission and suspension details beyond confirmed rules
+- AI review persistence, execution and integration design
 
-No matching or ranking algorithm has been approved or documented.
+The rate, weekly availability, teaching modes, profile ownership and foundational approval states are already defined in [Database schema](../database/schema.md). No matching algorithm is approved; see [AI matching](ai-matching.md) for confirmed inputs and outputs.
 
 ## Related domains
 

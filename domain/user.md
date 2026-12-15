@@ -6,7 +6,7 @@
 
 TUTOR-5 now implements local registration and authentication. See the [authentication contract](../api/authentication.md); live deployment and browser verification remain pending.
 
-**TUTOR-4 identity decision:** Application-managed authentication uses one shared `app_user` identity with one Java-defined role: `TUTOR`, `TUTOR_SEEKER`, or `ADMIN`. Customer profiles are separate and mutually exclusive; administrators use the shared identity without a customer profile. Normalized username and email are unique. TUTOR-5 consumes these structures without schema changes. See [Database schema](../database/schema.md), which supersedes the identity-model TBDs below.
+**TUTOR-4 identity decision:** Application-managed authentication uses one shared `app_user` identity with one Java-defined role: `TUTOR`, `TUTOR_SEEKER`, or `ADMIN`. Customer profiles are separate and mutually exclusive; administrators use the shared identity without a customer profile. Normalized username and email are unique. TUTOR-5 consumes these structures without schema changes. See [Database schema](../database/schema.md).
 
 ## Known vocabulary
 
@@ -104,7 +104,7 @@ The MVP does not define an account-lockout rule based on a fixed number of incor
 
 Tutors require administrator approval before their profiles can appear publicly or in tutor discovery. An approved public profile displays a verification badge.
 
-The confirmed approval states and transitions are documented in [Tutor](tutor.md#confirmed-approval-lifecycle).
+The persistence lifecycle and confirmed AI-assisted target are distinguished in [Tutor](tutor.md#approval-lifecycle).
 
 Verification evidence, review criteria, rejection resubmission, suspension reasons, and appeal rules remain **TBD**.
 

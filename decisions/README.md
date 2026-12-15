@@ -1,53 +1,20 @@
 # Architecture Decision Records
 
-This directory stores Architecture Decision Records (ADRs) for accepted, cross-cutting decisions that need durable context and rationale.
+ADRs preserve accepted, cross-cutting decisions and their rationale. The owning domain, API, architecture and database pages define detailed rules and contracts. Jira and Confluence retain original decision and review evidence.
 
-## Current state
+## Index
 
-No ADRs are recorded yet.
+| ADR | Status |
+| --- | --- |
+| [ADR-001: Shared identity and single role](ADR-001-shared-user-identity.md) | Accepted |
+| [ADR-002: Backend-owned authentication](ADR-002-backend-owned-authentication.md) | Accepted |
+| [ADR-003: PostgreSQL and Flyway](ADR-003-postgresql-flyway.md) | Accepted |
+| [ADR-004: Tutor approval and AI review boundary](ADR-004-tutor-approval-boundary.md) | Accepted |
+
+These records summarize existing accepted decisions; they do not assert that all features are deployed.
 
 ## When to add an ADR
 
-Create an ADR when a decision:
+Record consequential decisions affecting multiple components, difficult-to-reverse choices or meaningful tradeoffs. Do not create ADRs for every ticket or copy detailed contracts.
 
-- Affects multiple components or repositories
-- Establishes a lasting technical or architectural constraint
-- Has meaningful alternatives or trade-offs
-- Is costly to reverse
-- Needs rationale beyond a short convention
-
-Jira is planned as the future source for product requirements and task tracking, but is not configured yet. Detailed implementation remains in source repositories.
-
-## File naming
-
-The naming and numbering convention is **TBD**. Until it is decided, do not create placeholder decisions.
-
-## Suggested ADR content
-
-Use this structure after the ADR convention is approved:
-
-```markdown
-# <Decision title>
-
-## Status
-
-Proposed | Accepted | Superseded
-
-## Context
-
-What problem requires a decision?
-
-## Decision
-
-What was decided?
-
-## Consequences
-
-What are the positive, negative, and operational effects?
-
-## Alternatives considered
-
-What other options were evaluated?
-```
-
-The template is guidance only; ADR lifecycle, identifiers, and approval ownership are **TBD**.
+Use `ADR-NNN-short-title.md` with Status (Proposed, Accepted or Superseded), Context, Decision, Rationale, Consequences and References. Include alternatives only when supported by the decision evidence; distinguish design implications from historically recorded rationale. Mark replaced decisions Superseded and link the replacement. Acceptance requires an explicit project decision, not merely a code change. Unresolved ADR lifecycle details remain TBD.

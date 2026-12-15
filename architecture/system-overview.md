@@ -2,31 +2,24 @@
 
 ## Status
 
-This document separates the current confirmed system from future or TBD work.
-
-**TUTOR-4 update:** The official schema foundation now exists as four locally verified Flyway migrations. Application roles share one identity, with separate Tutor/Tutor Seeker profiles and ADMIN support. Supabase deployment is still unverified. References below to schema design as future work describe the earlier baseline; [Database schema](../database/schema.md) records the current persistence state and AI-review deferral.
+TUTOR-4 establishes the locally verified database foundation; TUTOR-5 implements local authentication in backend and frontend. The live Supabase migration state, browser acceptance and production deployment are unverified. Core marketplace services remain future work. See [Database schema](../database/schema.md) and [Authentication](../api/authentication.md).
 
 ## Current architecture
 
 ```mermaid
 flowchart TD
-    FE[Angular Frontend] -->|REST / HTTP| BE[Spring Boot Backend]
-    BE -->|JDBC| DB[Supabase PostgreSQL<br/>Connected; official MVP schema pending]
+    FE[Angular frontend] -->|REST / HTTP| BE[Spring Boot backend]
+    BE -->|JDBC| DB[Supabase PostgreSQL]
 ```
 
-```text
-Database connection: Supabase PostgreSQL / Connected
-Official MVP schema: Not yet defined
-```
+| Component | Current source baseline |
+| --- | --- |
+| Angular frontend | Home shell and authentication routes, state and guards |
+| Spring Boot backend | Health, authentication and security; JPA persistence for authentication |
+| Database | Four Flyway migrations in private tutor schema; verified on isolated PostgreSQL 17; live deployment unverified |
+| Knowledge base | Active documentation repository |
 
-| Component | Repository | Current status |
-| --- | --- | --- |
-| Angular frontend | `tutor-frontend` | Repository initialized |
-| Spring Boot backend | `tutor-backend` | Repository initialized |
-| Knowledge base | `tutor-kb` | Active; this repository |
-| Database | Supabase PostgreSQL | Backend connection configured; official MVP schema not yet defined |
-
-The frontend and backend can communicate successfully in the local development environment.
+The frontend and backend have communicated in local development. Browser acceptance of TUTOR-5 remains pending.
 
 ## Confirmed customer account types
 
@@ -41,9 +34,9 @@ The product serves these customers in Vietnam and supports online and in-person 
 
 - Administrators
 
-The administrator identity model, detailed permissions, account-type transitions, and authorization rules are **TBD**.
+Administrators use the shared user identity with role `ADMIN` and no customer profile. Feature-specific permissions and account-type transitions remain **TBD**. See [User domain](../domain/user.md).
 
-## Planned product domains
+## Product domains
 
 - Users
 - Tutor profiles
@@ -55,49 +48,32 @@ The administrator identity model, detailed permissions, account-type transitions
 - Reviews
 - AI-assisted tutor matching
 
-These names describe planned product scope, not confirmed feature implementation. Domain workflows and cross-domain ownership are **TBD** unless documented in [`../domain/`](../domain/user.md).
+These names describe product domains, not confirmed feature implementation. Domain workflows and cross-domain ownership are **TBD** unless documented in [`../domain/`](../domain/user.md).
 
 Authentication, approved Tutor profiles, tutor search/list/details, AI-assisted recommendations, free connection requests, contact unlock after acceptance, connection history, and reviews from connected Tutor Seekers are confirmed MVP requirements. Job postings, formal lesson/session management, tutoring-fee payments, and connection credits are post-MVP. See [Product Scope](../product/scope.md).
 
 AI tutor recommendations use a conversational experience. The AI may ask follow-up questions and can recommend only administrator-approved Tutor profiles. See [AI Tutor Matching](../domain/ai-matching.md).
 
-Tutor CV review uses AI for automated pre-validation and requires final administrator approval before publication. See [AI-Assisted CV Review](ai-cv-review.md).
+The confirmed MVP design requires AI-assisted CV pre-validation and final administrator approval before publication; neither review service is implemented yet. See [AI-Assisted CV Review](ai-cv-review.md).
 
 ## Current component boundaries
 
-- The frontend communicates with the backend through REST/HTTP.
-- The backend is connected to Supabase PostgreSQL through JDBC configuration.
-- No official application schema or approved MVP migrations are defined yet.
-- Deployment topology, environments, infrastructure, and observability are **TBD**.
+- Angular calls Spring Boot through REST/HTTP. The backend owns authentication and authorization.
+- PostgreSQL persistence is managed by Flyway; see [Database schema](../database/schema.md) for the private schema and deployment constraints.
+- Authentication services are implemented; other business services remain unimplemented.
+- Deployment topology, environments, infrastructure and observability remain **TBD**.
 
-## Planned architecture
-
-The following items are planned or TBD, not current runtime components:
-
-- Jira configuration
-- MVP database schema design and creation
-- `tutor-agent` configuration
-- Planner Agent
-- Developer Agent
-- Reviewer Agent
-- MCP integrations and MCP-based consumption of this knowledge base
-
-Supabase PostgreSQL is the confirmed database technology and the backend connection is configured. Application entities, relationships, constraints, indexes, seed/reference data, and the official Flyway migrations required for the MVP remain to be defined by the planned schema ticket.
-
-### Next planned development ticket
-
-After the current KB grooming is completed, **MVP Database Schema Design & Creation** is the next planned development ticket. It will define and create the official schema required to build the MVP. This document does not pre-empt that design. After the ticket is completed and verified, the implemented schema must be documented in this KB.
-
-Expected future agent context model, after Jira and MCP integrations are configured:
+## Development context
 
 ```mermaid
 flowchart LR
-    J[Jira<br/>work to do] --> A[AI agent]
-    K[tutor-kb<br/>architecture, domain, rules] --> A
-    S[Source repositories<br/>current implementation] --> A
+    J[Jira: work and requirements] --> A[Agent workflow]
+    C[Confluence: reviewed design] --> A
+    K[tutor_kb: durable knowledge] --> A
+    S[Source: implementation] --> A
 ```
 
-Agent implementation, permissions, workflows, and MCP configuration are **TBD**. Jira and MCP integrations are not configured yet.
+Jira is in use and [tutor_agent](https://github.com/ndphon1003/tutor_agent) defines Orchestrator, Backend, Frontend, Database and Reviewer roles plus four ticket skills. MCP availability and actual runtime configuration must be checked in the current environment. Consult Jira for current work and priorities.
 
 ## Related documents
 
