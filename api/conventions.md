@@ -60,7 +60,7 @@ This endpoint confirms process responsiveness only. It does not currently verify
 | Resource naming | TBD |
 | Request and response media types | JSON is verified for the health endpoint; general policy TBD |
 | Field naming and date/time formats | Health response uses lower camel-case fields and an `Instant`; general policy TBD |
-| Pagination, filtering, and sorting | TBD |
+| Pagination, filtering, and sorting | General policy TBD. TUTOR-6 Category APIs use zero-based pages, default 20, maximum 100 and deterministic sorting; see [Reference Categories](../domain/category.md). |
 | Validation contract | Authentication uses stable errors with inline `fieldErrors`; unknown properties/multiple roles fail |
 | Authentication transport | Memory Bearer JWT plus HttpOnly rotating refresh cookie; see authentication contract |
 | Authorization behavior | Database session and server-confirmed roles; feature-specific permissions remain TBD |

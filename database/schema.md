@@ -2,7 +2,7 @@
 
 ## Status
 
-**TUTOR-4 migrations implemented in local backend source and verified on PostgreSQL 17. Live Supabase deployment is not yet verified.**
+**TUTOR-4 migrations are implemented in local backend source and verified on PostgreSQL 17. TUTOR-6 adds source-controlled V5–V6 Category migrations; verification of the current revision is tracked separately. Live Supabase deployment is not verified.**
 
 The accepted design is recorded in [TUTOR-4](https://nguyenphon1003.atlassian.net/browse/TUTOR-4?focusedCommentId=10002). TUTOR-5 now implements [authentication](../api/authentication.md) against this foundation without changing the migrations. Approval, discovery and connection feature services remain subsequent work.
 
@@ -18,6 +18,8 @@ Tables and Flyway history live in the private `tutor` schema. Hibernate uses `dd
 | `V2__create_profiles_and_catalogs.sql` | Empty business catalogs, separate profiles, discovery associations, weekly availability, credentials, CV versions, approval history |
 | `V3__create_connections_and_reviews.sql` | Requests, status history, repeat accepted connections and reviews |
 | `V4__restrict_application_access.sql` | Private schema and explicit runtime privileges |
+| `V5__create_category_and_convert_catalogs.sql` | Unified Category table, conservative legacy conversion, six retargeted references, guards and runtime privilege |
+| `V6__seed_category.sql` | Initial 130-row Category manifest, including 34 official provincial codes |
 
 Paths are under `tutor_backend/src/main/resources/db/migration/`. Applied migrations must not be edited after deployment to a shared environment; use new versioned migrations.
 
@@ -34,7 +36,7 @@ Authentication is application-managed. There is no Supabase Auth dependency or s
 
 - `tutor_seeker_profile`: user PK/FK, required full name and phone, optional photo, audit timestamps.
 - `tutor_profile`: user PK/FK, profile/contact information, education/major, experience, exact rate range/unit, approval status, approved CV reference, audit timestamps. Incomplete drafts are allowed.
-- `subject`, `grade_level`, `location_area`: evolving business catalogs with unique codes. Locations have a parent FK. They remain empty pending approved datasets and versions.
+- The approved target is one hierarchical `category` catalog with protected SUBJECT, LEARNING_LEVEL and LOCATION roots. See [Reference Categories](../domain/category.md). V5 retains the old `subject`, `grade_level` and `location_area` tables for reconciliation evidence; the six business foreign keys target `category` after migration.
 - `tutor_subject`, `tutor_grade_level`, `tutor_teaching_area`: unique FK-backed catalog associations with discovery indexes.
 - `tutor_teaching_mode`: unique Tutor/mode pairs.
 - `tutor_availability`: weekday, start/end time and Tutor FK. Several windows per day are supported; duplicate/reversed/zero-length windows are rejected.
@@ -71,7 +73,7 @@ PostgreSQL enforces PK/FKs, required fields, normalized uniqueness, one profile 
 
 `tutor_app_runtime` is an unprivileged NOLOGIN group. Provision the backend login/membership separately; use `FLYWAY_USER` and `FLYWAY_PASSWORD` for the migration owner. Migrations reject a privileged pre-existing runtime group.
 
-PUBLIC and standard Supabase API roles receive no application-schema access. Keep `tutor` out of exposed Data API schemas. Runtime manages mutable data and can replace associations/windows; catalogs are read-only and history/connections append-only. Runtime has no access to Flyway history or automatic grants to future tables. Identity/profile/CV/review/history deletion and cascading deletion are not enabled; retention remains TBD.
+PUBLIC and standard Supabase API roles receive no application-schema access. Keep `tutor` out of exposed Data API schemas. Runtime manages mutable data and can replace associations/windows; TUTOR-6 grants Category operations for ADMIN-authorized backend flows. Legacy source catalogs remain read-only; history/connections remain append-only. Runtime has no access to Flyway history or automatic grants to future tables. Identity/profile/CV/review/history deletion and cascading deletion are not enabled; retention remains TBD.
 
 ## Verification and deployment boundary
 
