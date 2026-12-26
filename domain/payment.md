@@ -6,7 +6,7 @@
 
 No tutoring-fee payment feature or provider integration is confirmed by this page.
 
-No payment provider, money-flow design, or payment business rule has been selected in this KB.
+No payment provider or money-flow design has been selected. The planned payer for connection fees in the later tutoring-post flow is the Tutor; the detailed payment rules remain TBD.
 
 Tutoring-fee payment, payout, refund, and platform commission are explicitly outside the MVP.
 
@@ -17,11 +17,11 @@ Tutoring-fee payment, payout, refund, and platform commission are explicitly out
 - Contact information is unlocked after acceptance without payment.
 - Tutoring fees are not subject to a platform commission in the MVP.
 
-Connection credits are planned post-MVP. Pricing, packages, payment integration, expiration, and refund rules are **TBD**. See [Monetization](../product/monetization.md).
+Tutor-paid connection fees for the later tutoring-post flow are planned post-MVP. The charging event, direct-payment versus credit mechanism, pricing, packages, payment integration, credit expiration and refund rules are **TBD**. See [Monetization](../product/monetization.md) for the owning product rules. The initial discovery flow has no payment dependency.
 
 ## To be defined
 
-- Payer and payee relationships
+- Payee, settlement and any payer relationships beyond Tutor-paid posting-flow connection fees
 - Relationship to jobs, applications, or sessions
 - Supported currencies and amount representation
 - Payment provider and integration boundary

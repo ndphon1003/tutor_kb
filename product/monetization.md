@@ -4,7 +4,7 @@
 
 **Confirmed:** Registration and Tutor connections are free in the MVP.
 
-Connection credits are **Planned post-MVP** and have no confirmed price or release date.
+Tutor-paid connection fees for the later tutoring-post flow are **Planned post-MVP**. Pricing, charging event, payment mechanism and release date remain **TBD**.
 
 ## Confirmed free MVP
 
@@ -18,11 +18,13 @@ Connection credits are **Planned post-MVP** and have no confirmed price or relea
 
 No payment or credit balance is required to register, publish an approved Tutor profile, send a request, accept a request, create a connection, or unlock contact information in the MVP.
 
-## Planned post-MVP credit model
+## Planned post-MVP posting-flow fees
 
-Connection credits may be introduced after the MVP. The intended future boundary is charging a Tutor when an accepted connection unlocks contact information.
+The later matching path lets a Tutor Seeker publish a tutoring post and Tutors initiate applications or connection requests in response. The intended revenue model charges Tutors for connecting through this flow. See [Tutoring posts](../domain/job.md).
 
-Credit pricing, free allowances, packages, expiration, refunds, purchase flow, and rollout criteria are **TBD**. No previously discussed example price is an approved price.
+The charging event is **TBD**: applying/responding to a post, acceptance and contact unlock are not yet selected as the fee trigger. Payment must not be treated as automatically creating a connection or unlocking contact information. The future acceptance and contact-release rules require a reviewed design.
+
+Whether fees use direct payments or connection credits, pricing, free allowances, packages, credit expiration, refunds for unsuccessful connections, purchase flow and rollout criteria are **TBD**. No previously discussed example price is an approved price. Monetization of the initial discovery flow is not part of this decision; it retains the free MVP rules above.
 
 ## Contact-data protection
 
