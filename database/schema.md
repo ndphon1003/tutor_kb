@@ -18,8 +18,8 @@ Tables and Flyway history live in the private `tutor` schema. Hibernate uses `dd
 | `V2__create_profiles_and_catalogs.sql` | Empty business catalogs, separate profiles, discovery associations, weekly availability, credentials, CV versions, approval history |
 | `V3__create_connections_and_reviews.sql` | Requests, status history, repeat accepted connections and reviews |
 | `V4__restrict_application_access.sql` | Private schema and explicit runtime privileges |
-| `V5__create_category_and_convert_catalogs.sql` | Unified Category table, conservative legacy conversion, six retargeted references, guards and runtime privilege |
-| `V6__seed_category.sql` | Initial 130-row Category manifest, including 34 official provincial codes |
+| `V5__create_category_and_convert_catalogs.sql` | Unified Category, shared seed manifest/preflight, conservative legacy conversion, six retargeted references, guards and restricted helper execution |
+| `V6__seed_category.sql` | Insert and reconcile the exact preflighted seed manifest (130 rows on fresh databases, additional legacy rows permitted) |
 
 Paths are under `tutor_backend/src/main/resources/db/migration/`. Applied migrations must not be edited after deployment to a shared environment; use new versioned migrations.
 
@@ -65,7 +65,7 @@ There is no `connection_request_availability` table. The pending-pair partial un
 
 ## Enum and integrity policy
 
-Java enums under `com.tutormarketplace.constant` define role, OTP purpose, approval/request status, teaching mode, rate unit and credential type. Persist names, never ordinals. Weekdays use the standard Java enum. No PostgreSQL enum types, enum lookup tables or allowed-value checks are created. `location_area.area_type` is approved-dataset metadata, not an invented enum vocabulary.
+Java enums under `com.tutormarketplace.constant` define role, OTP purpose, approval/request status, teaching mode, rate unit and credential type. Persist names, never ordinals. Weekdays use the standard Java enum. No PostgreSQL enum types or enum lookup tables are created for these Java enums. TUTOR-6 separately enforces Category root/type values in the database. `location_area.area_type` is approved-dataset metadata, not an invented enum vocabulary.
 
 PostgreSQL enforces PK/FKs, required fields, normalized uniqueness, one profile per table/user, catalog integrity, numeric/time bounds, unique pending pairs, one connection per request and one review per pair. Backend services enforce enum membership, profile exclusivity and lifecycle transitions. Renaming persisted enum strings may require data/index migrations.
 
@@ -73,15 +73,15 @@ PostgreSQL enforces PK/FKs, required fields, normalized uniqueness, one profile 
 
 `tutor_app_runtime` is an unprivileged NOLOGIN group. Provision the backend login/membership separately; use `FLYWAY_USER` and `FLYWAY_PASSWORD` for the migration owner. Migrations reject a privileged pre-existing runtime group.
 
-PUBLIC and standard Supabase API roles receive no application-schema access. Keep `tutor` out of exposed Data API schemas. Runtime manages mutable data and can replace associations/windows; TUTOR-6 grants Category operations for ADMIN-authorized backend flows. Legacy source catalogs remain read-only; history/connections remain append-only. Runtime has no access to Flyway history or automatic grants to future tables. Identity/profile/CV/review/history deletion and cascading deletion are not enabled; retention remains TBD.
+PUBLIC and standard Supabase API roles receive no application-schema access. Keep `tutor` out of exposed Data API schemas. Runtime manages mutable data and can replace associations/windows; TUTOR-6 grants Category SELECT/INSERT/UPDATE/DELETE to `tutor_app_runtime` and grants EXECUTE only on the reference-check helper required by its invoker-rights triggers. Backend authorization restricts Category management to ADMIN. The runtime role cannot read or write preserved legacy catalogs or migration metadata. History/connections remain append-only. Runtime has no access to Flyway history or automatic grants to future tables. Identity/profile/CV/review/history deletion and cascading deletion are not enabled; retention remains TBD.
 
 ## Verification and deployment boundary
 
 The backend's `scripts/verify-migrations.ps1` starts a fresh loopback PostgreSQL 17 cluster, runs independent Flyway/JDBC migration tests plus JPA/HTTP authentication integration tests, and stops the server afterward. Ignored cluster logs/data are retained under `.verification/`, outside Maven's `target/` so clean builds can run safely.
 
-The current clean backend verification passed all 44 tests with zero skips: 16 independent migration tests, 13 JPA/HTTP authentication integration tests, 5 authentication-configuration tests, 9 coverage-gate tests and the health test. Checks cover migration history/constraints/privileges, mapped shared keys/generated columns, registration rollback, JWT/session behavior, concurrent rotation/revocation and stale JPA persistence-context refresh. Changed executable Java line coverage is 98.99% for the current TUTOR-5 working tree. These tests do not establish correctness of unimplemented feature services or live deployment.
+The historical TUTOR-5 clean backend verification passed all 44 tests with zero skips: 16 independent migration tests, 13 JPA/HTTP authentication integration tests, 5 authentication-configuration tests, 9 coverage-gate tests and the health test. Checks cover migration history/constraints/privileges, mapped shared keys/generated columns, registration rollback, JWT/session behavior, concurrent rotation/revocation and stale JPA persistence-context refresh. Changed executable Java line coverage is 98.99% for the current TUTOR-5 working tree. These tests do not establish correctness of unimplemented feature services or live deployment.
 
-See `tutor_backend/docs/database-migrations.md` for the procedure and deployment preflight. Before live application, inspect existing schemas/history (including `public.database_change_log`), verify migration-owner permissions, provision runtime membership, approve catalog seed data and verify in an isolated Supabase project. No live Supabase deployment or reference seeding has been performed.
+See `tutor_backend/docs/database-migrations.md` for the procedure and deployment preflight. Before live application, inspect existing schemas/history (including `public.database_change_log`), verify migration-owner permissions, provision runtime membership, approve catalog seed data and verify in an isolated Supabase project. TUTOR-6 live migration and seeding are unverified. Do not run the pending V5–V6 revisions against a shared database until the target and migration history have been checked; if an earlier version of these migrations has been applied, resolve the checksum/history issue with a reviewed migration strategy rather than editing history or running repair automatically.
 
 ## Explicit exclusions
 
