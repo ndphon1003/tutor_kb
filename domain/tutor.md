@@ -118,13 +118,15 @@ Rejection reasons, resubmission rules, suspension reasons, appeal behavior, revi
 ## To be defined
 
 - CV upload formats, size, retention, storage and AI provider
-- Approved subject, grade and location catalog datasets and versions
+- Actual populated legacy-data mapping decisions if preflight rejects a row; future profile-specific selection behavior. The approved initial Subject, Learning Level and Location datasets and source are in [Reference Categories](category.md).
 - Discovery filtering, sorting, pagination and ranking details
 - In-person travel-distance rules
 - Review evidence, rejection/resubmission and suspension details beyond confirmed rules
 - AI review persistence, execution and integration design
 
 The rate, weekly availability, teaching modes, profile ownership and foundational approval states are already defined in [Database schema](../database/schema.md). No matching algorithm is approved; see [AI matching](ai-matching.md) for confirmed inputs and outputs.
+
+Tutor subject and learning-level associations are independent; no fixed compatibility mapping is approved. New catalog references must satisfy [Reference Categories](category.md); profile editing and discovery remain outside TUTOR-6.
 
 ## Related domains
 
