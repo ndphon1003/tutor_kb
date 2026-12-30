@@ -104,7 +104,7 @@ The MVP does not define an account-lockout rule based on a fixed number of incor
 
 Tutors require administrator approval before their profiles can appear publicly or in tutor discovery. An approved public profile displays a verification badge.
 
-The confirmed manual MVP approval lifecycle are distinguished in [Tutor](tutor.md#approval-lifecycle).
+Approved Tutors can edit without re-approval; new CVs require version-specific review. The confirmed manual MVP approval lifecycle is described in [Tutor](tutor.md#approval-lifecycle).
 
 Verification evidence, review criteria, rejection resubmission, suspension reasons, and appeal rules remain **TBD**.
 

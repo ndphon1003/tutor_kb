@@ -17,7 +17,7 @@ All routes require authentication. Writes require CSRF. Identity comes from the 
 
 Tutor fields: fullName, phoneNumber, introduction, education, major, experienceSummary, experienceYears, rateMin, rateMax, subjects, levels, locations, modes, availability. Catalog associations are arrays of UUIDs; modes are ONLINE or IN_PERSON. Weekly windows contain weekday, start and end in HH:mm; 24:00 is valid only for end. Overlapping and touching windows are merged. Rate fields must be both present or both absent; nonnegative ordered VND/hour. Drafts may be incomplete. Seeker name and phone are required.
 
-Tutor writes are currently allowed only in DRAFT or REJECTED. Approved profile changes requiring re-review remain unimplemented. New catalog references must be active/selectable in the correct root; unchanged legacy references may be retained. Certificates and achievements remain unimplemented.
+On the approval branches, Tutor writes are allowed in DRAFT, REJECTED and APPROVED. Approved edits preserve approval status and the approved CV pointer. Pending initial review and suspension remain non-editable. New catalog references must be active/selectable in the correct root; unchanged legacy references may be retained. Certificates and achievements remain unimplemented.
 
 ## Private media
 
@@ -37,6 +37,19 @@ Storage uses UUID keys in the directory configured by MEDIA_PRIVATE_ROOT (defaul
 
 Errors include FORBIDDEN (403), MEDIA_NOT_FOUND (404), PROFILE_EDIT_CONFLICT (409), VALIDATION_FAILED (400), MEDIA_UNAVAILABLE (503). See backend source for exact framework-level multipart error behavior.
 
-## Pending approval
+## Manual approval (development branches; CI passed)
 
-Manual approval readiness, submission and administrator decisions are being developed separately. No AI configuration is required by the revised MVP target; draft branches currently still block submission/approval and require adaptation. No approved CV generation or safe publication is available on main. See [CV review architecture](../architecture/ai-cv-review.md).
+Backend PR #8 and frontend PR #7 implement the following contracts. All writes require CSRF; responses are no-store. No AI provider is needed.
+
+| Method | Path | Contract |
+| --- | --- | --- |
+| GET | /api/profiles/me/tutor/approval/readiness | Tutor; approvalStatus, missingFields, profileComplete, cvReviewAvailable (scanner configured) |
+| POST | /api/profiles/me/tutor/approval/security-check | Tutor; preliminary scan and text findings, no publication |
+| POST | /api/profiles/me/tutor/approval/submit | Tutor; complete initial profile and clean latest CV; pending review |
+| GET | /api/admin/tutor-approvals?page=0 | ADMIN; 20 items per page, tutorId/fullName/cvId/version; initial or latest replacement |
+| GET | /api/admin/tutor-approvals/{id}/cv/{cvId}/original | ADMIN; eligible latest original, scanned attachment |
+| POST | /api/admin/tutor-approvals/{id}/cv/{cvId}/approve | ADMIN; multipart file, reason, confirmed=true; atomic sanitized publication, 204 |
+| POST | /api/admin/tutor-approvals/{id}/decision | ADMIN; action REJECT or SUSPEND, reason, cvId for replacement rejection |
+| GET | /api/tutors/{id}/cv | TUTOR_SEEKER; approved sanitized attachment only |
+
+New CVs on approved profiles automatically enter the replacement queue; older approved files remain available until successful approval of the latest version. Rejection preserves the approved pointer. Scanner failures fail closed. Text indicators are preliminary, not proof that all contact details have been removed. Real scanner and browser acceptance remain unverified.

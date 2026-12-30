@@ -6,7 +6,7 @@
 
 Tutor registration creates an incomplete draft profile. Own profile editing and private avatar/CV upload are merged and passed CI. Certificates/achievements, approval and discovery remain incomplete. See [Profile and media contracts](../api/profiles.md).
 
-**TUTOR-4 foundation:** Local migrations now represent profile data, VND-per-hour rate ranges, recurring weekly availability, CV versions and manual administrator approval. AI review persistence is deferred. The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`, with submission/re-review moving directly to administrator review. AI review is explicitly post-MVP. See [Database schema](../database/schema.md) for the implemented persistence boundary; live deployment and approval/discovery services are pending.
+**TUTOR-4 foundation:** Local migrations now represent profile data, VND-per-hour rate ranges, recurring weekly availability, CV versions and manual administrator approval. AI review persistence is deferred. The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`, with initial submission moving directly to administrator review. AI review is explicitly post-MVP. See [Database schema](../database/schema.md) for the implemented persistence boundary; live deployment and approval/discovery services are pending.
 
 ## Scope
 
@@ -72,7 +72,7 @@ Only administrator-approved tutor profiles appear publicly or in tutor discovery
 
 ### Current persistence foundation (TUTOR-4)
 
-The stored states are `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED` and `SUSPENDED`. The foundation's intended manual submission/re-review path moves directly to `PENDING_ADMIN_REVIEW`. This is the confirmed MVP target (2026-12-30); the complete workflow is not yet implemented.
+The stored states are `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED` and `SUSPENDED`. The foundation's intended manual initial submission path moves directly to `PENDING_ADMIN_REVIEW`. This is the confirmed MVP target (2026-12-30); the complete workflow is not yet implemented.
 
 ```mermaid
 stateDiagram-v2
@@ -81,7 +81,7 @@ stateDiagram-v2
     REJECTED --> PENDING_ADMIN_REVIEW: Correct and resubmit
     PENDING_ADMIN_REVIEW --> APPROVED: Admin approves
     PENDING_ADMIN_REVIEW --> REJECTED: Admin rejects
-    APPROVED --> PENDING_ADMIN_REVIEW: Important professional information changes
+    APPROVED --> APPROVED: Edit profile or review replacement CV
     APPROVED --> SUSPENDED: Admin suspends
 ```
 
@@ -95,9 +95,9 @@ AI-specific states and lifecycle are deferred to post-MVP; see [CV review archit
 | `REJECTED` | Hidden |
 | `SUSPENDED` | Hidden |
 
-In the manual MVP lifecycle, changing a CV, qualification, certificate, achievement, teaching experience, or other important professional information on an approved profile returns it to `PENDING_ADMIN_REVIEW`. Because only `APPROVED` profiles are public, the profile is hidden throughout administrator re-review.
+Confirmed revision (2026-12-30): approved Tutors may edit profile fields and media without re-approval or losing visibility. New CV uploads remain private; the previously approved sanitized CV stays visible until an administrator approves the latest replacement. Rejecting the replacement keeps the earlier approved version and APPROVED status. Suspended profiles remain hidden. Verification indicates initial profile approval, not independent verification of every subsequent edit.
 
-Rejection reasons, resubmission rules, suspension reasons, appeal behavior, review time targets, and which additional field changes trigger re-review remain **TBD**.
+Rejection reasons, resubmission rules, suspension reasons, appeal behavior, review time targets remain **TBD**.
 
 ## To be defined
 

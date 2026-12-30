@@ -50,7 +50,7 @@ Rates and request budgets are exact numeric VND amounts per `HOUR`; nonnegative 
 - `tutor_profile.approved_cv_version_id`: composite ownership FK prevents selecting another Tutor's CV.
 - `tutor_approval_event`: append-only previous/new status, acting user, optional version/reason and timestamp.
 
-The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`. Only approved profiles qualify for discovery. The backend must validate completeness, ADMIN decisions, safe sanitized publication and important professional changes requiring re-review; it must not overwrite approved CV contents in place.
+The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`. Only approved profiles qualify for discovery. The backend must validate completeness, ADMIN decisions, safe sanitized publication and version-specific replacement review; it must not overwrite approved CV contents in place. Approved profile edits preserve status and the approved CV pointer. A replacement is selected from the latest upload, with rejection recorded as an APPROVED-to-APPROVED event for the exact CV version. No new migration is required by this implementation.
 
 AI pre-validation is explicitly post-MVP (scope revision 2026-12-30); the existing manual-review states are the MVP target. No AI review, extraction, finding, model, prompt or confidence data is stored. The original CV stays private. The foundational manual-review lifecycle above supersedes earlier schema-planning references to an implemented `AI_REVIEW` stage; eventual AI integration is future work.
 

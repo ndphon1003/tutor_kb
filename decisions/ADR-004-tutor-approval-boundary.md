@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted, amended 2026-12-30: manual administrator review is MVP; all AI features are post-MVP. Complete approval service remains unimplemented.
+Accepted, amended 2026-12-30: manual administrator review is MVP; all AI features are post-MVP. Approved profile edits do not trigger re-approval; replacement CVs require separate review.
 
 ## Context
 
@@ -10,7 +10,7 @@ Tutor profiles and CVs must not expose private contact channels before an accept
 
 ## Decision
 
-Only administrator-approved profiles are eligible for discovery. The original CV remains private and only the approved sanitized version may be published. TUTOR-4 establishes manual-review states, CV version metadata and approval events; it defers AI-specific states, findings and persistence.
+Only administrator-approved profiles are eligible for discovery. The original CV remains private and only the approved sanitized version may be published. Approved Tutors retain visibility when editing. The current sanitized CV stays published until a separately reviewed replacement is accepted; rejection preserves it. TUTOR-4 establishes manual-review states, CV version metadata and approval events; it defers AI-specific states, findings and persistence.
 
 ## Rationale and consequences
 

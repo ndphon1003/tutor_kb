@@ -4,7 +4,7 @@
 
 **Confirmed scope revision, 2026-12-30:** All AI features are post-MVP. Manual administrator review replaces AI-assisted pre-validation in the MVP. File security, contact privacy, separate sanitized CV publication and human approval remain required. AI provider configuration, prediction, image/QR AI extraction and AI findings must not block MVP submission or approval.
 
-Merged backend PR #7 and frontend PR #6 implement private versioned CV uploads; original downloads are owner-only attachments. Draft backend PR #8 contains readiness, ClamAV scanning, PDF text diagnostics, AI provider contract and page rendering experiments. Draft frontend PR #7 contains readiness and administrator queue/rejection UI. The drafts still disable submission and approval; they must be adapted to manual review. Full review, sanitized upload/publication, real scanner and browser verification remain pending.
+Merged backend PR #7 and frontend PR #6 provide private uploads. Backend PR #8 (b562339, CI 52791881298) and frontend PR #7 (836089f, CI 52791945087) implement manual approval and CV replacement on their development branches; CI passed. Real ClamAV, resource isolation and browser verification remain pending.
 
 ## MVP review pipeline
 
@@ -19,7 +19,7 @@ flowchart TD
     A --> D[Approved profile and sanitized CV visible to authenticated seekers]
 ```
 
-Manual review must check every page including visible text, images, watermarks, QR codes and embedded links for contact channels, and compare professional information against the profile. If uncertain, reject with a reason rather than publish. An administrator may prepare a separate sanitized PDF manually; verify file security and privacy again before approving the exact version. Never publish the original or unlock contact details before an accepted connection. Record administrator identity, version, decision, reason and timestamp. Important professional edits hide the profile pending re-review.
+Manual review must check every page including visible text, images, watermarks, QR codes and embedded links for contact channels, and compare professional information against the profile. If uncertain, reject with a reason rather than publish. An administrator may prepare a separate sanitized PDF manually; verify file security and privacy again before approving the exact version. Never publish the original or unlock contact details before an accepted connection. Record administrator identity, version, decision, reason and timestamp. Approved profile edits do not require re-review. A replacement CV remains private; the last approved sanitized version stays visible until the replacement is approved. Rejection leaves the previous approved version unchanged.
 
 ## File security validation
 
@@ -33,7 +33,7 @@ Security controls run before manual review and must include:
 - Storage outside the public web root or equivalent private object storage
 - Authorization checks for every original-file access
 
-Current upload implementation accepts PDF up to 10 MiB, with extension, MIME and header checks. Additional parsing, malware scanning integration and resource controls are required before review. See [Profile and media contracts](../api/profiles.md).
+Current upload implementation accepts PDF up to 10 MiB, with extension, MIME and header checks. The approval branch adds ClamAV scanning and bounded PDF text extraction; production scanner configuration and stronger resource isolation remain required. See [Profile and media contracts](../api/profiles.md).
 
 ## MVP privacy and audit
 
