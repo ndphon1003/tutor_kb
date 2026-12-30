@@ -4,7 +4,7 @@
 
 **Confirmed:** The Angular frontend and Spring Boot backend communicate through REST/HTTP.
 
-The implementation uses `/api` with no version segment. The health endpoint below and [TUTOR-5 authentication operations](authentication.md) are implemented. [TUTOR-6 Category APIs](categories.md) are in implementation review. Live deployment and browser acceptance remain separate verification.
+The implementation uses `/api` with no version segment. The health endpoint below and [TUTOR-5 authentication operations](authentication.md) are implemented. [TUTOR-6 Category APIs](categories.md) are implemented and merged. Live deployment and browser acceptance remain separate verification.
 
 ## Confirmed boundary
 
