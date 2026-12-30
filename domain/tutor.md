@@ -4,9 +4,9 @@
 
 **Confirmed product scope:** Tutor is a customer account type. Tutor search, tutor list/search-results, and tutor details are required MVP capabilities; AI-assisted recommendations are post-MVP for the Vietnamese market.
 
-Tutor registration creates an incomplete draft profile. Own profile editing and private avatar/CV upload are merged and passed CI. Certificates/achievements, approval and discovery remain incomplete. See [Profile and media contracts](../api/profiles.md).
+Tutor registration creates an incomplete draft profile. Own profile editing and private avatar/CV upload are merged and passed CI. Manual approval and version-specific CV replacement are merged with passing CI. Certificates/achievements and discovery remain incomplete. See [Profile and media contracts](../api/profiles.md).
 
-**TUTOR-4 foundation:** Local migrations now represent profile data, VND-per-hour rate ranges, recurring weekly availability, CV versions and manual administrator approval. AI review persistence is deferred. The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`, with initial submission moving directly to administrator review. AI review is explicitly post-MVP. See [Database schema](../database/schema.md) for the implemented persistence boundary; live deployment and approval/discovery services are pending.
+**TUTOR-4 foundation:** Local migrations now represent profile data, VND-per-hour rate ranges, recurring weekly availability, CV versions and manual administrator approval. AI review persistence is deferred. The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`, with initial submission moving directly to administrator review. AI review is explicitly post-MVP. See [Database schema](../database/schema.md) for the implemented persistence boundary; live deployment and discovery remain pending.
 
 ## Scope
 
@@ -72,7 +72,7 @@ Only administrator-approved tutor profiles appear publicly or in tutor discovery
 
 ### Current persistence foundation (TUTOR-4)
 
-The stored states are `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED` and `SUSPENDED`. The foundation's intended manual initial submission path moves directly to `PENDING_ADMIN_REVIEW`. This is the confirmed MVP target (2026-12-30); the complete workflow is not yet implemented.
+The stored states are `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED` and `SUSPENDED`. The foundation's intended manual initial submission path moves directly to `PENDING_ADMIN_REVIEW`. This is the confirmed MVP target (2026-12-30); the manual approval service is merged; live acceptance remains unverified.
 
 ```mermaid
 stateDiagram-v2

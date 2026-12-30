@@ -4,7 +4,7 @@
 
 **TUTOR-4 migrations are implemented in local backend source and verified on PostgreSQL 17. TUTOR-6 adds source-controlled V5–V6 Category migrations; verification of the current revision is tracked separately. Live Supabase deployment is not verified.**
 
-The accepted design is recorded in [TUTOR-4](https://nguyenphon1003.atlassian.net/browse/TUTOR-4?focusedCommentId=10002). TUTOR-5 now implements [authentication](../api/authentication.md) against this foundation without changing the migrations. Own-profile editing and private media are merged without new migrations; approval, discovery and connection services remain incomplete.
+The accepted design is recorded in [TUTOR-4](https://nguyenphon1003.atlassian.net/browse/TUTOR-4?focusedCommentId=10002). TUTOR-5 now implements [authentication](../api/authentication.md) against this foundation without changing the migrations. Own-profile editing and private media are merged without new migrations; manual approval and CV replacement are merged without new migrations; discovery and connection services remain incomplete.
 
 The [Confluence Database Schema Version 01](https://nguyenphon1003.atlassian.net/wiki/spaces/TUTOR/pages/950277/Tutor+Marketplace+Database+Schema+Version+01) confirms table relationships, shared user/profile/credential keys, generated unique identity normalization and string-valued Java enums. TUTOR-5's JPA mappings cover the five identity/credential/session/customer-profile tables it uses; deferred feature tables remain defined by Flyway.
 

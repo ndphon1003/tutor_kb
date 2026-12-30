@@ -2,7 +2,7 @@
 
 ## Status
 
-TUTOR-4 establishes the locally verified database foundation; TUTOR-5 implements local authentication in backend and frontend. The live Supabase migration state, browser acceptance and production deployment are unverified. Own-profile and private media services are merged; approval, discovery, connection, review and AI services remain incomplete. See [Database schema](../database/schema.md) and [Authentication](../api/authentication.md).
+TUTOR-4 establishes the locally verified database foundation; TUTOR-5 implements local authentication in backend and frontend. The live Supabase migration state, browser acceptance and production deployment are unverified. Own-profile and private media services are merged; manual approval is merged; discovery, connection and review services remain incomplete; AI is deferred. See [Database schema](../database/schema.md) and [Authentication](../api/authentication.md).
 
 ## Current architecture
 
@@ -54,7 +54,7 @@ Authentication, approved Tutor profiles, tutor search/list/details, free connect
 
 Post-MVP AI tutor recommendations are planned to use a conversational experience. The AI may ask follow-up questions and can recommend only administrator-approved Tutor profiles. See [AI Tutor Matching](../domain/ai-matching.md).
 
-The confirmed MVP design requires manual administrator review and safe sanitized CV publication. No AI dependency is permitted in this workflow. Complete approval services remain unimplemented. See [AI-Assisted CV Review](ai-cv-review.md).
+The confirmed MVP design requires manual administrator review and safe sanitized CV publication. No AI dependency is permitted in this workflow. Manual approval and CV replacement are merged; real scanner and browser acceptance remain unverified. See [AI-Assisted CV Review](ai-cv-review.md).
 
 ## Current component boundaries
 
