@@ -10,7 +10,7 @@ The Maven Wrapper is configured to use Maven 3.10.0. Versions recorded here desc
 
 ## Repository
 
-**TUTOR-4/TUTOR-5 update:** Four local Flyway migrations and backend enums establish persistence. Authentication services now reuse that foundation; other feature services and live deployment remain pending. See [Database schema](../database/schema.md) and [authentication](../api/authentication.md).
+**TUTOR-4/TUTOR-5 baseline:** V1–V4 and backend enums establish persistence and authentication. TUTOR-6 adds V5–V6 Category migrations and shared JDBC-based catalog services in [backend PR #4](https://github.com/ndphon1003/tutor_backend/pull/4); merged into main; live deployment remains pending. See [Database schema](../database/schema.md) and [authentication](../api/authentication.md).
 
 `tutor-backend`
 
@@ -26,7 +26,7 @@ The backend now implements:
 - TUTOR-4 persistence foundation and TUTOR-5 transactional authentication using JPA entities and Spring Data JPA repositories
 - RSA JWT validation, rotating hashed refresh credentials, session revocation, CSRF and shared security/application errors
 
-Authentication occupies Controller, Service, Repository, Entity, DTO, Exception, Security and Config. Service transactions use JPA. Spring Data queries and explicit refreshes acquire pessimistic user locks before session locks and reload managed state after lock acquisition. Aggregate creation uses `EntityManager.persist`; session rotation uses dirty checking and revocation uses JPQL. Other feature areas remain scaffolding. See [authentication](../api/authentication.md) for the local contract and pending deployment/browser checks.
+Authentication occupies Controller, Service, Repository, Entity, DTO, Exception, Security and Config. Service transactions use JPA. Spring Data queries and explicit refreshes acquire pessimistic user locks before session locks and reload managed state after lock acquisition. Aggregate creation uses `EntityManager.persist`; session rotation uses dirty checking and revocation uses JPQL. TUTOR-6 uses `CategoryController` and `CategoryService` with parameterized JdbcTemplate queries, database guards and transaction-scoped catalog locking; see [Category APIs](../api/categories.md). Profile editing, discovery and connection feature services remain deferred. See [authentication](../api/authentication.md) for the local contract and pending deployment/browser checks.
 
 ## Scaffolded logical structure
 
@@ -53,15 +53,15 @@ The diagram expresses the intended layered organization represented by the scaff
 | Entity | Private-schema JPA mappings with shared profile/credential keys and string-valued enums |
 | DTO | Boundary data-transfer objects |
 | Mapper | Conversion between representations |
-| Security | JWT/session checks, cookie/CSRF policy and server-confirmed roles; feature permissions remain TBD |
-| Exception | Shared API/security errors and controlled identity conflicts |
+| Security | JWT/session checks, cookie/CSRF policy and server-confirmed roles; Category management is ADMIN-only |
+| Exception | Shared API/security errors, controlled identity and Category conflicts |
 | Config | Application configuration |
 | Util | Shared utilities |
 
 ## External connections
 
 - Accepts REST/HTTP communication from the Angular frontend.
-- Connects to Supabase PostgreSQL through configurable datasource credentials.
+- Connects to PostgreSQL through configurable datasource credentials. Use a restricted runtime login, not the database owner; supply separate `FLYWAY_USER`/`FLYWAY_PASSWORD` migration-owner credentials. Do not expose credentials in source or the frontend.
 - Uses Flyway as the configured database-migration mechanism.
 - Source-controlled migrations define the persistence foundation. Later feature work extends it through new migrations when needed.
 
@@ -69,12 +69,10 @@ The diagram expresses the intended layered organization represented by the scaff
 
 - Subpackage rules and allowed dependency directions below `com.tutormarketplace`
 - Version-upgrade and dependency-management policy
-- Authentication and authorization design
-- Transaction boundaries
-- Validation approach
+- Authorization, transaction boundaries and validation for future feature services beyond the confirmed authentication and Category contracts
 - Logging and observability
 - API versioning and serialization conventions
-- MVP persistence model and migration contents
+- Persistence and migration design for future features beyond the accepted foundation and Category migrations
 - Background processing and external integrations
 
 See [backend conventions](../standards/backend-conventions.md) before adding standards.

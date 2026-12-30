@@ -4,7 +4,7 @@
 
 **Confirmed:** The Angular frontend and Spring Boot backend communicate through REST/HTTP.
 
-The implementation uses `/api` with no version segment. The health endpoint below and [TUTOR-5 authentication operations](authentication.md) are implemented in local source. Live deployment and browser acceptance checks remain pending.
+The implementation uses `/api` with no version segment. The health endpoint below and [TUTOR-5 authentication operations](authentication.md) are implemented. [TUTOR-6 Category APIs](categories.md) are implemented and merged. Live deployment and browser acceptance remain separate verification.
 
 ## Confirmed boundary
 
@@ -60,10 +60,10 @@ This endpoint confirms process responsiveness only. It does not currently verify
 | Resource naming | TBD |
 | Request and response media types | JSON is verified for the health endpoint; general policy TBD |
 | Field naming and date/time formats | Health response uses lower camel-case fields and an `Instant`; general policy TBD |
-| Pagination, filtering, and sorting | General policy TBD. TUTOR-6 Category APIs use zero-based pages, default 20, maximum 100 and deterministic sorting; see [Reference Categories](../domain/category.md). |
+| Pagination, filtering, and sorting | General policy TBD. TUTOR-6 Category APIs use zero-based pages, default 20, maximum 100 and deterministic sorting; see [Category APIs](categories.md). |
 | Validation contract | Authentication uses stable errors with inline `fieldErrors`; unknown properties/multiple roles fail |
 | Authentication transport | Memory Bearer JWT plus HttpOnly rotating refresh cookie; see authentication contract |
-| Authorization behavior | Database session and server-confirmed roles; feature-specific permissions remain TBD |
+| Authorization behavior | Database session and server-confirmed roles; Category reads require authentication, management requires ADMIN. Other feature-specific permissions remain TBD. |
 | Idempotency | TBD |
 | Correlation or request identifiers | Error responses contain server-generated `requestId`, also returned as `X-Request-ID` |
 | Deprecation and compatibility policy | TBD |

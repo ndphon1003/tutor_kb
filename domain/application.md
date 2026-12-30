@@ -4,7 +4,7 @@
 
 **Confirmed product concept:** A Tutor Seeker sends a connection request to a Tutor. The Tutor accepts or rejects it.
 
-No application feature implementation is confirmed by this page.
+Connection request feature services remain unimplemented. TUTOR-6 retargets the persistence references to the unified [Category catalog](category.md); `current_proficiency` and teaching mode remain separate, existing references stay readable, and new or changed references must target available ITEMs of the correct root. TUTOR-6 does not implement the request workflow.
 
 ## Scope
 
