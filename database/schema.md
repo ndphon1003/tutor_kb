@@ -4,7 +4,7 @@
 
 **TUTOR-4 migrations are implemented in local backend source and verified on PostgreSQL 17. TUTOR-6 adds source-controlled V5–V6 Category migrations; verification of the current revision is tracked separately. Live Supabase deployment is not verified.**
 
-The accepted design is recorded in [TUTOR-4](https://nguyenphon1003.atlassian.net/browse/TUTOR-4?focusedCommentId=10002). TUTOR-5 now implements [authentication](../api/authentication.md) against this foundation without changing the migrations. Approval, discovery and connection feature services remain subsequent work.
+The accepted design is recorded in [TUTOR-4](https://nguyenphon1003.atlassian.net/browse/TUTOR-4?focusedCommentId=10002). TUTOR-5 now implements [authentication](../api/authentication.md) against this foundation without changing the migrations. Own-profile editing and private media are merged without new migrations; approval, discovery and connection services remain incomplete.
 
 The [Confluence Database Schema Version 01](https://nguyenphon1003.atlassian.net/wiki/spaces/TUTOR/pages/950277/Tutor+Marketplace+Database+Schema+Version+01) confirms table relationships, shared user/profile/credential keys, generated unique identity normalization and string-valued Java enums. TUTOR-5's JPA mappings cover the five identity/credential/session/customer-profile tables it uses; deferred feature tables remain defined by Flyway.
 
@@ -30,7 +30,7 @@ Paths are under `tutor_backend/src/main/resources/db/migration/`. Applied migrat
 - `email_otp_challenge`: user/purpose composite PK, protected OTP verifier, issue/expiry/resend times, attempts, consumed/invalidated and block timestamps. Replacement retains blocking state in the same row.
 - `auth_session`: stable UUID session identifier, user FK, unique SHA-256 refresh-token hash in `session_token_hash`, issue/absolute-expiry/revocation timestamps. Rotation changes only the hash; the original seven-day deadline never slides.
 
-Authentication is application-managed. There is no Supabase Auth dependency or separate administrator identity table. Java roles are `TUTOR`, `TUTOR_SEEKER`, `ADMIN`. TUTOR-5 enforces compatible profiles, normalized uniqueness, password policy, API-only key-protected ADMIN registration, local-only unverified sign-in and persistent session/revocation checks. OTP functionality remains deferred. JPA entities use shared-key `@MapsId` relationships for credentials/profiles, a lazy user relationship for sessions, and read-only mappings for generated normalization/audit fields. JPA service transactions lock and refresh the user before session mutation; migrations supply the underlying constraints/privileges. Never store plaintext passwords, OTPs or session tokens.
+Authentication is application-managed. There is no Supabase Auth dependency or separate administrator identity table. Java roles are `TUTOR`, `TUTOR_SEEKER`, `ADMIN`. TUTOR-5 enforces compatible profiles, normalized uniqueness, password policy, API-only key-protected ADMIN registration, local-only unverified sign-in and persistent session/revocation checks. Activation/recovery OTPs now use the existing challenge table; no migration added. JPA entities use shared-key `@MapsId` relationships for credentials/profiles, a lazy user relationship for sessions, and read-only mappings for generated normalization/audit fields. JPA service transactions lock and refresh the user before session mutation; migrations supply the underlying constraints/privileges. Never store plaintext passwords, OTPs or session tokens.
 
 ## Profiles and discovery
 
@@ -46,7 +46,7 @@ Rates and request budgets are exact numeric VND amounts per `HOUR`; nonnegative 
 
 ## CVs and administrator approval
 
-- `tutor_cv_version`: Tutor/version identity, private original and optional sanitized object identifiers, file metadata, creation time. Sanitized metadata is supplied together. Files remain outside PostgreSQL.
+- `tutor_cv_version`: Tutor/version identity, private original and optional sanitized object identifiers, file metadata, creation time. Sanitized metadata is supplied together. Files remain outside PostgreSQL; merged media implementation uses a configurable private filesystem.
 - `tutor_profile.approved_cv_version_id`: composite ownership FK prevents selecting another Tutor's CV.
 - `tutor_approval_event`: append-only previous/new status, acting user, optional version/reason and timestamp.
 
