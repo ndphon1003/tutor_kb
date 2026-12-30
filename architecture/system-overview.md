@@ -2,7 +2,7 @@
 
 ## Status
 
-TUTOR-4 establishes the locally verified database foundation; TUTOR-5 implements local authentication in backend and frontend. The live Supabase migration state, browser acceptance and production deployment are unverified. Core marketplace services remain future work. See [Database schema](../database/schema.md) and [Authentication](../api/authentication.md).
+TUTOR-4 establishes the locally verified database foundation; TUTOR-5 implements local authentication in backend and frontend. The live Supabase migration state, browser acceptance and production deployment are unverified. Own-profile and private media services are merged; approval, discovery, connection, review and AI services remain incomplete. See [Database schema](../database/schema.md) and [Authentication](../api/authentication.md).
 
 ## Current architecture
 
@@ -14,8 +14,8 @@ flowchart TD
 
 | Component | Current source baseline |
 | --- | --- |
-| Angular frontend | Home shell and authentication routes, state and guards |
-| Spring Boot backend | Health, authentication and security; JPA persistence for authentication |
+| Angular frontend | Modern Education shell, authentication, category and own-profile routes |
+| Spring Boot backend | Health, authentication, security, category, profile and private media services; JPA and JDBC persistence |
 | Database | Four Flyway migrations in private tutor schema; verified on isolated PostgreSQL 17; live deployment unverified |
 | Knowledge base | Active documentation repository |
 
@@ -60,7 +60,7 @@ The confirmed MVP design requires AI-assisted CV pre-validation and final admini
 
 - Angular calls Spring Boot through REST/HTTP. The backend owns authentication and authorization.
 - PostgreSQL persistence is managed by Flyway; see [Database schema](../database/schema.md) for the private schema and deployment constraints.
-- Authentication services are implemented; other business services remain unimplemented.
+- Authentication, reference categories, own profiles and private media are implemented and merged. See [Profile and media contracts](../api/profiles.md).
 - Deployment topology, environments, infrastructure and observability remain **TBD**.
 
 ## Development context

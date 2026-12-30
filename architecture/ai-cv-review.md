@@ -2,9 +2,9 @@
 
 ## Status
 
-**Confirmed MVP target, not implemented:** AI performs automated pre-validation of Tutor CVs. An administrator remains responsible for final approval before publication. TUTOR-4 provides CV metadata and foundational manual-review states only; AI-specific data and review services are deferred. See [Tutor approval lifecycle](../domain/tutor.md#approval-lifecycle).
+**Confirmed MVP target, partially implemented:** AI performs automated pre-validation of Tutor CVs. An administrator remains responsible for final approval before publication. TUTOR-4 provides CV metadata and foundational manual-review states only; AI-specific data and review services are deferred. See [Tutor approval lifecycle](../domain/tutor.md#approval-lifecycle).
 
-The AI provider, model, prompts, confidence thresholds, file-processing libraries, and storage provider are **TBD**.
+Merged backend PR #7 and frontend PR #6 implement private CV upload and version metadata. PDF header checking is not full parsing or malware scanning. Original downloads are owner-only attachments. No publication path is implemented. ClamAV adapter and approval readiness are being developed on an unmerged branch; submission and approval remain disabled there. AI provider, model, prompts, confidence thresholds and production storage policy remain **TBD**.
 
 ## Review pipeline
 
@@ -33,7 +33,7 @@ Security controls run before AI processing and must include:
 - Storage outside the public web root or equivalent private object storage
 - Authorization checks for every original-file access
 
-Exact allowed formats and size limits remain **TBD**.
+Current upload implementation accepts PDF up to 10 MiB, with extension, MIME and header checks. Additional parsing, malware scanning integration and resource controls are required before review. See [Profile and media contracts](../api/profiles.md).
 
 ## AI pre-validation scope
 

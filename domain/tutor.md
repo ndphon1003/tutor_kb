@@ -4,9 +4,9 @@
 
 **Confirmed product scope:** Tutor is a customer account type. Tutor search, tutor list/search-results, tutor details, and AI-assisted tutor recommendations are required MVP capabilities for the Vietnamese market.
 
-Tutor registration creates an incomplete draft profile. Profile editing, approval and discovery services/screens remain unimplemented.
+Tutor registration creates an incomplete draft profile. Own profile editing and private avatar/CV upload are merged and passed CI. Certificates/achievements, approval and discovery remain incomplete. See [Profile and media contracts](../api/profiles.md).
 
-**TUTOR-4 foundation:** Local migrations now represent profile data, VND-per-hour rate ranges, recurring weekly availability, CV versions and manual administrator approval. AI review persistence is deferred. The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`, with submission/re-review moving directly to administrator review. The eventual AI lifecycle below remains future integration work. See [Database schema](../database/schema.md) for the implemented persistence boundary; live deployment and feature services are pending.
+**TUTOR-4 foundation:** Local migrations now represent profile data, VND-per-hour rate ranges, recurring weekly availability, CV versions and manual administrator approval. AI review persistence is deferred. The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`, with submission/re-review moving directly to administrator review. The eventual AI lifecycle below remains future integration work. See [Database schema](../database/schema.md) for the implemented persistence boundary; live deployment and approval/discovery services are pending.
 
 ## Scope
 
@@ -35,7 +35,7 @@ A tutor profile contains the following information:
 
 In the confirmed MVP target, before approval, AI performs automated pre-validation and an administrator verifies that the public CV contains no phone number, email address, Zalo identifier, social-media handle, personal website, or other contact channel. A CV containing contact information must not be published. The original remains private; only an administrator-approved sanitized copy is public. See [AI-Assisted CV Review](../architecture/ai-cv-review.md).
 
-Exact file formats, file-size limits, replacement, retention, and third-party AI-processing rules remain **TBD**.
+Current implementation defaults: PNG/JPEG avatar up to 5 MiB and 2048 pixels per dimension, re-encoded to PNG; PDF CV up to 10 MiB, versioned private originals. Product-level retention and third-party AI-processing rules remain **TBD**.
 
 ## Confirmed tutor discovery
 
@@ -126,7 +126,7 @@ Rejection reasons, resubmission rules, suspension reasons, appeal behavior, revi
 
 The rate, weekly availability, teaching modes, profile ownership and foundational approval states are already defined in [Database schema](../database/schema.md). No matching algorithm is approved; see [AI matching](ai-matching.md) for confirmed inputs and outputs.
 
-Tutor subject and learning-level associations are independent; no fixed compatibility mapping is approved. New catalog references must satisfy [Reference Categories](category.md); profile editing and discovery remain outside TUTOR-6.
+Tutor subject and learning-level associations are independent; no fixed compatibility mapping is approved. New catalog references must satisfy [Reference Categories](category.md); profile editing is implemented after TUTOR-6; discovery is pending.
 
 ## Related domains
 

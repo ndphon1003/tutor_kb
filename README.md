@@ -6,8 +6,8 @@ This repository records accepted product requirements, architecture, domain rule
 
 | Repository / system | Responsibility |
 | --- | --- |
-| [tutor_frontend](https://github.com/ndphon1003/tutor_frontend) | Angular frontend; home shell and local authentication |
-| [tutor_backend](https://github.com/ndphon1003/tutor_backend) | Spring Boot backend; database foundation and local authentication |
+| [tutor_frontend](https://github.com/ndphon1003/tutor_frontend) | Angular frontend; authentication, categories, own profiles and media |
+| [tutor_backend](https://github.com/ndphon1003/tutor_backend) | Spring Boot backend; identity, categories, own profiles and media |
 | tutor_kb | Confirmed project knowledge, conventions and decision records |
 | [tutor_agent](https://github.com/ndphon1003/tutor_agent) | Agent roles, rules and ticket lifecycle skills |
 | [Jira TUTOR](https://nguyenphon1003.atlassian.net/browse/TUTOR-5) | Work items, requirements, approvals and workflow state |
@@ -17,10 +17,11 @@ This repository records accepted product requirements, architecture, domain rule
 ## Current baseline
 
 - TUTOR-4: four Flyway migrations establish the MVP persistence foundation; verified on isolated PostgreSQL 17. See [Database schema](database/schema.md).
-- TUTOR-5: registration, JWT/session authentication and Angular authentication flows are implemented and merged. Automated tests passed; browser acceptance and live deployment remain unverified. Email activation/recovery OTPs remain unimplemented. See [Authentication contract](api/authentication.md).
+- TUTOR-5: registration, JWT/session authentication and Angular authentication flows are implemented and merged. Automated tests passed; browser acceptance and live deployment remain unverified. Email activation/recovery OTPs are implemented and merged via backend PR #5 and frontend PR #4. See [Authentication contract](api/authentication.md).
 - TUTOR-6: unified Category design and initial dataset are confirmed. Backend [PR #4](https://github.com/ndphon1003/tutor_backend/pull/4) and frontend [PR #2](https://github.com/ndphon1003/tutor_frontend/pull/2) have been merged into their respective main branches; [Reference Categories](domain/category.md) and [Category APIs](api/categories.md) describe the approved design and current source boundary. Browser acceptance and live migration are not established by source changes.
 - Backend and frontend CI workflows run tests and changed-code coverage checks. See [Testing standards](standards/testing.md).
-- The core marketplace feature services and screens remain future work. Read [Product scope](product/scope.md) for confirmed MVP requirements, not implementation claims.
+- Own profile editing and private media upload are merged; approval, discovery, connections, reviews and AI remain incomplete. See [Profile and media contracts](api/profiles.md) and [CV review](architecture/ai-cv-review.md).
+- Modern Education UI foundation is merged via [frontend PR #3](https://github.com/ndphon1003/tutor_frontend/pull/3). Read [Product scope](product/scope.md) for confirmed MVP requirements, not implementation claims.
 - Read Jira for current ticket status and priority; do not infer completion from a merged PR.
 
 ## Knowledge and evidence status
@@ -57,6 +58,7 @@ A confirmed requirement can be unimplemented. A local test does not prove browse
 - Use Jira for ticket-specific scope, acceptance criteria and workflow state; use approved Jira comments and Confluence designs as decision evidence. Use source and tests to verify implementation. The KB records durable accepted project knowledge.
 - Read the relevant owning pages, not only this README. Resolve conflicts between confirmed requirements, designs, source and live state explicitly; never silently choose one.
 - Keep each rule in its owning document and link to it elsewhere. ADRs explain consequential decisions rather than duplicating detailed contracts.
+- Synchronize the KB as a required step of every module delivery before closing its implementation workflow. Record verified source, test status and outstanding requirements separately.
 - When a ticket changes durable knowledge, check related product, domain, architecture, API, database and standards pages as applicable. Replace superseded wording and resolved TBDs instead of accumulating contradictory addenda.
 - Document the implemented scope and verification limits separately from the accepted target design. Link the relevant issue, reviewed design, source or test evidence.
 - Review affected links and diagrams before merging. Keep Jira task tracking, code and temporary work notes out of this repository.
