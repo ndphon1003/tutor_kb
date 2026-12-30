@@ -10,6 +10,7 @@ ADRs preserve accepted, cross-cutting decisions and their rationale. The owning 
 | [ADR-002: Backend-owned authentication](ADR-002-backend-owned-authentication.md) | Accepted |
 | [ADR-003: PostgreSQL and Flyway](ADR-003-postgresql-flyway.md) | Accepted |
 | [ADR-004: Tutor approval and AI review boundary](ADR-004-tutor-approval-boundary.md) | Accepted |
+| [ADR-005: Two matching paths and phased delivery](ADR-005-two-matching-paths.md) | Accepted |
 
 These records summarize existing accepted decisions; they do not assert that all features are deployed.
 

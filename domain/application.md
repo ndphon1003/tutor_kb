@@ -2,7 +2,9 @@
 
 ## Status
 
-**Confirmed product concept:** A Tutor Seeker sends a connection request to a Tutor. The Tutor accepts or rejects it.
+**Confirmed initial-flow product concept:** A Tutor Seeker sends a connection request to an existing Tutor. The Tutor accepts or rejects it. Implement this discovery-based flow first.
+
+**Planned later flow:** A Tutor Seeker publishes a tutoring post and Tutors initiate applications or connection requests in response. See [Tutoring posts](job.md).
 
 Connection request feature services remain unimplemented. TUTOR-6 retargets the persistence references to the unified [Category catalog](category.md); `current_proficiency` and teaching mode remain separate, existing references stay readable, and new or changed references must target available ITEMs of the correct root. TUTOR-6 does not implement the request workflow.
 
@@ -10,7 +12,13 @@ Connection request feature services remain unimplemented. TUTOR-6 retargets the 
 
 A Tutor Seeker initiates a connection request after reviewing a Tutor profile. The Tutor is the request recipient. The two accounts become connected when the Tutor accepts the request. Sending and accepting requests are free in the MVP.
 
-## Confirmed minimum lifecycle
+## Later posting-flow boundary
+
+Tutor-paid connection fees are planned for the posting flow; see [Monetization](../product/monetization.md). The response/acceptance lifecycle, charging event, contact-release rules and persistence model remain TBD. The initial flow remains free under the existing MVP rules.
+
+The lifecycle, request content, expiry, cooldown and notification rules below belong to the initial Tutor-Seeker-initiated flow. They do not define the later Tutor-initiated response flow. This KB update does not add posting or payment implementation to the current connection feature.
+
+## Confirmed initial-flow lifecycle
 
 ```mermaid
 stateDiagram-v2
