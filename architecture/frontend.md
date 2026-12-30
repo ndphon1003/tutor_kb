@@ -80,7 +80,7 @@ Feature-specific services, models, and state should remain inside their feature 
 - Component and service naming rules
 - Form and validation conventions
 - Accessibility targets
-- Styling and design-system rules
+- Detailed styling and design-system rules (see [UI/UX direction](../product/ui-ux.md) for confirmed visual direction and proposed defaults)
 - Long-term SSR, prerendering, and client-rendering eligibility by route
 - Additional frontend test-level requirements beyond the current [CI and coverage policy](../standards/testing.md)
 - Upgrade and browser-support policy
