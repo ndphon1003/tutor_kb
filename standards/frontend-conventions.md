@@ -107,7 +107,7 @@ These observations describe the current implementation. The rules below establis
 
 - Routing, guard, and resolver conventions beyond the current scaffold
 - Forms and validation
-- Styling, theming, and responsive design
+- Detailed styling, theming, and responsive design (see [UI/UX direction](../product/ui-ux.md) for confirmed visual direction and proposed defaults)
 - Accessibility and browser support targets
 - Long-term SSR, prerendering, client-rendering, and hydration rules
 - Additional linting/static analysis tooling beyond existing Prettier configuration
