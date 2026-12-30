@@ -2,6 +2,8 @@
 
 ## Status
 
+Activation and password recovery are merged (backend PR #5, frontend PR #4); CI passed. The existing local-only login exception remains. Live SMTP and end-to-end browser acceptance are unverified. See the OTP extension below.
+
 TUTOR-5 is implemented in the local backend/frontend checkouts and covered by automated HTTP/PostgreSQL and Angular tests. Live deployment and browser integration verification remain pending. The revised [TUTOR-5 plan](https://nguyenphon1003.atlassian.net/browse/TUTOR-5?focusedCommentId=10003) confirms API-only ADMIN registration protected by an external `admin-register-key`; this supersedes the ticket description's older rejection of every ADMIN registration request.
 
 ## Registration and eligibility
@@ -51,3 +53,7 @@ Logout invalidates late state updates and coordinates in-flight refresh before f
 The backend runbook at `tutor_backend/docs/authentication.md` contains environment setup, API details, test commands and the pending browser checklist. Automated tests use an isolated PostgreSQL 17 cluster, unchanged migrations and a login inheriting restricted `tutor_app_runtime` privileges. They do not inspect or modify live Supabase. Jira remains In Progress pending browser acceptance checks and normal review.
 
 See [errors](error-handling.md), [database](../database/schema.md), and [user domain](../domain/user.md).
+
+## Activation and recovery extension
+
+All four endpoints are public POST operations with CSRF protection. `/api/auth/activation/request` and `/api/auth/password/request` accept `{email}` and return generic 202 for eligible/ineligible accounts and cooldown. `/api/auth/activation/verify` accepts `{email,code}`; `/api/auth/password/reset` accepts `{email,code,newPassword}`. Successful verification/reset returns 204; invalid OTP returns 400 `OTP_INVALID`. Password reset revokes all sessions. Registration does not automatically request an OTP. Six-digit OTPs use protected verifiers, five-minute expiry, 60-second resend cooldown, five failed attempts and 15-minute block. SMTP uses JavaMailSender; see backend `docs/email-otp.md`. Broader abuse controls and live delivery remain unverified.
