@@ -81,6 +81,10 @@ The confirmed MVP credential model uses a unique username and password. Registra
 
 Passwords must be 8–128 characters, contain at least one letter and one digit, and must not equal the username or email address. Password recovery uses an email OTP, and a successful reset revokes all existing sessions. Activation and recovery OTPs use 6 digits, expire after 5 minutes, allow 5 incorrect attempts, enforce a 60-second resend delay, and invalidate older OTPs when replaced. Five failed attempts invalidate the OTP and block new OTP requests for 15 minutes. The MVP does not define an account lockout based on failed password attempts. Broader OTP rate limits, usage for other sensitive changes, and normal session duration remain **TBD**.
 
+## UI/UX direction
+
+The confirmed visual direction is Modern Education for the Vietnamese market. See [UI/UX direction](ui-ux.md) for proposed visual and experience defaults; these do not expand the MVP scope.
+
 ## Related domains
 
 - [User](../domain/user.md)
