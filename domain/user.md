@@ -4,7 +4,7 @@
 
 **Confirmed product model:** Customers use one of two separate account types: Tutor or Tutor Seeker.
 
-TUTOR-5 now implements local registration and authentication. See the [authentication contract](../api/authentication.md); live deployment and browser verification remain pending.
+Registration, authentication, activation/recovery OTPs and own-profile editing are implemented and merged. See the [authentication contract](../api/authentication.md); live deployment and browser verification remain pending.
 
 **TUTOR-4 identity decision:** Application-managed authentication uses one shared `app_user` identity with one Java-defined role: `TUTOR`, `TUTOR_SEEKER`, or `ADMIN`. Customer profiles are separate and mutually exclusive; administrators use the shared identity without a customer profile. Normalized username and email are unique. TUTOR-5 consumes these structures without schema changes. See [Database schema](../database/schema.md).
 
@@ -54,7 +54,7 @@ The account retains a history of tutor connections or relationships. A Tutor See
 - The primary sign-in credentials are username and password.
 - Registration requires an email address.
 - An email OTP must be verified before the account becomes active.
-- TUTOR-5 temporarily permits unverified sign-in only under the exclusive `local` backend profile. Registration leaves verification unset; email/OTP delivery and activation remain deferred. Non-local authentication still requires verification.
+- TUTOR-5 temporarily permits unverified sign-in only under the exclusive `local` backend profile. Registration leaves verification unset; email/OTP delivery and activation are implemented; live SMTP is unverified. Non-local authentication still requires verification.
 - The activation OTP is used only for initial account activation.
 - Routine sign-in requires only username and password.
 - These credential rules apply to both Tutor and Tutor Seeker accounts.
@@ -110,7 +110,7 @@ Verification evidence, review criteria, rejection resubmission, suspension reaso
 
 ## To be defined
 
-- Email/OTP implementation and account lifecycle beyond the TUTOR-5 registration/login contract
+- Additional account lifecycle operations beyond activation and password recovery
 - Detailed permission model
 - Whether an account type can ever be changed
 - Administrator feature permissions beyond key-protected API provisioning
