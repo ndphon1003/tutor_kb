@@ -34,6 +34,19 @@ The product supports both:
 
 The detailed location, travel-distance, meeting-place, and online-session rules remain **TBD**.
 
+## Matching paths and delivery order
+
+The product direction includes two ways to find a tutoring connection:
+
+| Path | Direction | Delivery |
+| --- | --- | --- |
+| Tutor discovery | A Tutor Seeker finds an existing Tutor and sends a connection request; the Tutor accepts or rejects it. | Implement first, in the MVP. |
+| Tutoring posts | A Tutor Seeker publishes a tutoring post and Tutors initiate an application or connection request in response. | Planned after the initial flow; outside the MVP. |
+
+The later posting flow is intended to support Tutor-paid connection fees. Its application/acceptance lifecycle and charging event remain TBD. The first flow retains the existing free MVP boundary. See [Connection requests](../domain/application.md), [Tutoring posts](../domain/job.md) and [Monetization](monetization.md).
+
+This delivery order does not introduce posting, application or payment dependencies into the initial flow. See [ADR-005](../decisions/ADR-005-two-matching-paths.md).
+
 ## Confirmed MVP scope
 
 The MVP includes:
@@ -51,7 +64,7 @@ The MVP includes:
 11. Tutor connection/relationship history
 12. Tutor reviews and ratings submitted by connected Tutor Seekers
 
-Registration, profile approval, connection requests, accepted connections, and contact-information unlock are free in the MVP. Connection credits are planned post-MVP. See [Monetization](monetization.md).
+Registration, profile approval, connection requests, accepted connections, and contact-information unlock are free in the MVP. Tutor-paid connections for the later posting flow are planned post-MVP; whether fees use credits remains TBD. See [Monetization](monetization.md).
 
 ## Explicitly outside the MVP
 
