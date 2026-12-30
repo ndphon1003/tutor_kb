@@ -2,7 +2,7 @@
 
 ## Decision and implementation status
 
-The unified Category requirement is confirmed by [TUTOR-6](https://nguyenphon1003.atlassian.net/browse/TUTOR-6) and its approved Solution Design Revision 5 (Jira comments 10036–10037). The backend and frontend changes are in review in [backend PR #4](https://github.com/ndphon1003/tutor_backend/pull/4) and [frontend PR #2](https://github.com/ndphon1003/tutor_frontend/pull/2). This page describes the accepted target and identifies the current source boundary; it does not assert deployment or full acceptance.
+The unified Category requirement is confirmed by [TUTOR-6](https://nguyenphon1003.atlassian.net/browse/TUTOR-6) and its approved Solution Design Revision 5 (Jira comments 10036–10037). The backend and frontend changes are merged via [backend PR #4](https://github.com/ndphon1003/tutor_backend/pull/4) and [frontend PR #2](https://github.com/ndphon1003/tutor_frontend/pull/2). This page describes the accepted target and identifies the current source boundary; it does not assert deployment or full acceptance.
 
 The catalog has exactly three protected roots: `SUBJECT`, `LEARNING_LEVEL`, and `LOCATION`. Each root is a GROUP. Ordinary GROUPs can be at level 2; ITEMs can be at level 2 or 3. Only effectively available leaf ITEMs are selectable. Effective availability requires the row and every ancestor to be active. A GROUP's own flag does not change its descendants' own flags.
 
@@ -22,4 +22,4 @@ The approved fresh seed has 130 rows: 3 roots, 13 ordinary GROUPs, and 114 ITEMs
 
 Category mutations acquire an exclusive transaction-scoped catalog lock. New or changed business references take a shared lock; the reusable backend `CategoryService.validateReference` requires an existing transaction and checks the correct root, ITEM type and effective availability under that lock. SQL triggers and restrictive FKs independently enforce the boundary. Unchanged references remain readable after deactivation. The runtime login is not a migration owner; it receives only the necessary helper EXECUTE grant, not PUBLIC access.
 
-The [Category API contract](../api/categories.md) and guarded Angular screens describe the pending implementation. Verification and coverage status must be read from the implementation report and CI for the exact reviewed revision. Browser acceptance, populated target mapping and live deployment remain separate checks.
+The [Category API contract](../api/categories.md) and guarded Angular screens describe the merged implementation. Verification and coverage status must be read from the implementation report and CI for the exact reviewed revision. Browser acceptance, populated target mapping and live deployment remain separate checks.
