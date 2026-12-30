@@ -44,6 +44,7 @@ A confirmed requirement can be unimplemented. A local test does not prove browse
 | Area | Contents |
 | --- | --- |
 | [Product](product/scope.md) | Market, roles, MVP scope and monetization |
+| [UI/UX](product/ui-ux.md) | Modern Education direction and Vietnam-first MVP design guidance |
 | [Architecture](architecture/system-overview.md) | System boundaries and implementation baseline |
 | [Domain](domain/user.md) | Business rules; related domains linked within each page |
 | [API](api/conventions.md) | API, authentication and error contracts |
