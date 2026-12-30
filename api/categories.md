@@ -1,6 +1,6 @@
 # Category APIs
 
-**Confirmed design:** [TUTOR-6](https://nguyenphon1003.atlassian.net/browse/TUTOR-6), Solution Design Revision 5 (comments 10036–10037). Implementation is in [backend PR #4](https://github.com/ndphon1003/tutor_backend/pull/4) and [frontend PR #2](https://github.com/ndphon1003/tutor_frontend/pull/2); final review/browser/live verification are separate. See [domain and seed rules](../domain/category.md).
+**Confirmed design:** [TUTOR-6](https://nguyenphon1003.atlassian.net/browse/TUTOR-6), Solution Design Revision 5 (comments 10036–10037). Implementation is in [backend PR #4](https://github.com/ndphon1003/tutor_backend/pull/4) and [frontend PR #2](https://github.com/ndphon1003/tutor_frontend/pull/2); both PRs are merged; browser/live verification are separate. See [domain and seed rules](../domain/category.md).
 
 ## Operations
 
@@ -21,7 +21,7 @@ All require a valid JWT/session. Writes require ADMIN and the existing CSRF prot
 
 - Flat query: `search` (code/display name), `parentId` (immediate children), `type`, own `active`, `effectiveAvailable`, zero-based `page` (default 0), `size` (default 20, max 100), `sort` (`sortOrder`, `displayName`, `code`) and `direction` (asc/desc). Default sort is order, case-insensitive name, ID. Apply visibility before filtering, counts and pagination. Response: `items`, `page`, `size`, `total`.
 - Response Category: `id`, `parentId`, `rootCode`, `code`, `displayName`, `type`, `active`, `sortOrder`, `version`, `depth`, `effectiveAvailable`, `selectable`. Tree wrapper: `{ nodes: [{ category, children }] }`. Empty customer tree is `{ nodes: [] }`. Customers see available ITEMs in flat lists and only necessary available ancestors in trees/detail; ADMIN sees all scoped rows including protected roots and inactive/empty groups.
-- Create requires `code`, `displayName`, `parentId`, `type`; optional `active` (default true), `sortOrder` (default zero). Normalize code to uppercase snake case, max 100; trim and NFC-normalize name, max 255. Immutable code/type/root. PATCH accepts only `displayName`, `parentId`, `active`, `sortOrder` and required `expectedVersion`; omitted fields stay unchanged. Version is a database bigint represented by a JSON number in the pending source, and by a numeric query parameter for DELETE. Current version required; reject stale writes rather than overwriting. No GROUP is selectable.
+- Create requires `code`, `displayName`, `parentId`, `type`; optional `active` (default true), `sortOrder` (default zero). Normalize code to uppercase snake case, max 100; trim and NFC-normalize name, max 255. Immutable code/type/root. PATCH accepts only `displayName`, `parentId`, `active`, `sortOrder` and required `expectedVersion`; omitted fields stay unchanged. Version is a database bigint represented by a JSON number in the merged source, and by a numeric query parameter for DELETE. Current version required; reject stale writes rather than overwriting. No GROUP is selectable.
 
 ## Errors and verification
 
