@@ -2,11 +2,11 @@
 
 ## Status
 
-Accepted product target and TUTOR-4 persistence boundary; approval services and AI integration remain unimplemented.
+Accepted, amended 2026-12-30: manual administrator review is MVP; all AI features are post-MVP. Complete approval service remains unimplemented.
 
 ## Context
 
-Tutor profiles and CVs must not expose private contact channels before an accepted connection. AI can assist validation but final publication requires human approval.
+Tutor profiles and CVs must not expose private contact channels before an accepted connection. Future AI can assist validation but MVP review and final publication require human approval.
 
 ## Decision
 
@@ -14,7 +14,7 @@ Only administrator-approved profiles are eligible for discovery. The original CV
 
 ## Rationale and consequences
 
-Human approval preserves the final publication boundary, while versioning separates approved output from new submissions. The AI integration requires a reviewed implementation design for its additional states and data, with failure handled safely. This ADR does not remove AI review from the confirmed MVP.
+Human approval preserves the final publication boundary, while versioning separates approved output from new submissions. The AI integration requires a reviewed implementation design for its additional states and data, with failure handled safely. The amended decision explicitly defers AI review and AI recommendations beyond MVP; neither can block MVP release. Preserve private originals, safe sanitized copies and human approval.
 
 ## References
 

@@ -39,4 +39,4 @@ Errors include FORBIDDEN (403), MEDIA_NOT_FOUND (404), PROFILE_EDIT_CONFLICT (40
 
 ## Pending approval
 
-Approval readiness, submission and administrator decisions are being developed separately. No approved CV generation or safe publication is available on main. See [CV review architecture](../architecture/ai-cv-review.md).
+Manual approval readiness, submission and administrator decisions are being developed separately. No AI configuration is required by the revised MVP target; draft branches currently still block submission/approval and require adaptation. No approved CV generation or safe publication is available on main. See [CV review architecture](../architecture/ai-cv-review.md).

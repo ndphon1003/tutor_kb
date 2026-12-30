@@ -46,7 +46,7 @@ Create a friendly, modern and trustworthy education marketplace for Vietnamese t
 | Authentication | Simple forms, account-type selection during registration, clear validation and recovery guidance consistent with the approved authentication contract |
 | Tutor discovery | Search, relevant filters, tutor cards with approved profile attributes, transparent rate ranges and clear detail CTA; collapsible filters on mobile |
 | Tutor details | Profile, teaching subjects/levels, experience, rates, modes, approved sanitized CV and published reviews as permitted; clear connection CTA |
-| AI recommendations | Lightweight conversational UI, clear loading/failure states and recommended tutor cards; no implication that past conversations are retained |
+| AI recommendations (post-MVP only) | Lightweight conversational UI, clear loading/failure states and recommended tutor cards; no implication that past conversations are retained |
 | Tutor workspace | Profile editing, CV review/approval status, incoming requests and connection history |
 | Tutor Seeker workspace | Discovery entry, sent requests, accepted connections and eligible review actions |
 | Administrator workspace | Functional tables, filters, forms and approval controls; consistent tokens without marketing decoration |

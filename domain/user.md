@@ -24,7 +24,7 @@ Tutor and Tutor Seeker are separate, mutually exclusive account types. A custome
 
 A Tutor Seeker may search for a tutor whenever they have a tutoring need. The system does not need to determine whether the search is for the account holder, a child, or another person.
 
-The MVP does not require separate learner profiles, parent-student relationships, or identification of the intended learner. Search and recommendation criteria describe the tutoring need rather than a modeled relationship to a learner.
+The MVP does not require separate learner profiles, parent-student relationships, or identification of the intended learner. Search criteria (and future AI recommendation criteria) describe the tutoring need rather than a modeled relationship to a learner.
 
 ## Confirmed Tutor Seeker information
 
@@ -44,7 +44,7 @@ Phone numbers are required contact information but are self-declared and are not
 
 ## Confirmed authentication boundary
 
-A Tutor Seeker must be authenticated to use tutor discovery, including search, tutor list/search-results, tutor details, and AI-assisted tutor recommendations.
+A Tutor Seeker must be authenticated to use tutor discovery, including search, tutor list/search-results, and tutor details. AI recommendations are post-MVP.
 
 The account retains a history of tutor connections or relationships. A Tutor Seeker sends the request; the Tutor accepts or rejects it. Acceptance and contact-information unlock create the connection and its history entry. Connections are free in the MVP. See [Tutor connection and learning history](session.md).
 
@@ -104,7 +104,7 @@ The MVP does not define an account-lockout rule based on a fixed number of incor
 
 Tutors require administrator approval before their profiles can appear publicly or in tutor discovery. An approved public profile displays a verification badge.
 
-The persistence lifecycle and confirmed AI-assisted target are distinguished in [Tutor](tutor.md#approval-lifecycle).
+The confirmed manual MVP approval lifecycle are distinguished in [Tutor](tutor.md#approval-lifecycle).
 
 Verification evidence, review criteria, rejection resubmission, suspension reasons, and appeal rules remain **TBD**.
 

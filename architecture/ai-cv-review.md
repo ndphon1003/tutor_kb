@@ -1,29 +1,29 @@
-# AI-Assisted CV Review
+# CV Review — Manual MVP and Future AI Assistance
 
 ## Status
 
-**Confirmed MVP target, partially implemented:** AI performs automated pre-validation of Tutor CVs. An administrator remains responsible for final approval before publication. TUTOR-4 provides CV metadata and foundational manual-review states only; AI-specific data and review services are deferred. See [Tutor approval lifecycle](../domain/tutor.md#approval-lifecycle).
+**Confirmed scope revision, 2026-12-30:** All AI features are post-MVP. Manual administrator review replaces AI-assisted pre-validation in the MVP. File security, contact privacy, separate sanitized CV publication and human approval remain required. AI provider configuration, prediction, image/QR AI extraction and AI findings must not block MVP submission or approval.
 
-Merged backend PR #7 and frontend PR #6 implement private CV upload and version metadata. PDF header checking is not full parsing or malware scanning. Original downloads are owner-only attachments. No publication path is implemented. Unmerged development branch [feat/mvp-tutor-approval](https://github.com/ndphon1003/tutor_backend/tree/feat/mvp-tutor-approval) now has readiness, ClamAV INSTREAM scanning and PDFBox preliminary text extraction wired into owner-only POST /api/profiles/me/tutor/approval/security-check. This diagnostic returns malwareScanPassed, aiReviewAvailable=false, pages and findings (category/page only). It does not persist evidence or change status. Limits: 10 MiB input, 10 pages, 50,000 extracted characters; not a complete resource sandbox. Regex findings cover explicit email, phone, contact links and no extractable text; image/QR and AI are pending. Submission and approval remain disabled. Backend draft PR #8 passed CI at 0b553ca693cfcb9ba54be2d4c5ad96eb55d6ce3a (run 52713473468); real ClamAV and browser verification remain pending. Unmerged frontend branch feat/mvp-tutor-approval adds tutor readiness/diagnostic panel and ADMIN-only /admin/tutor-approvals queue (20 rows per page, reject with reason). Approval remains disabled; frontend tests and CI pending. AI provider, model, prompts, confidence thresholds and production storage policy remain **TBD**.
+Merged backend PR #7 and frontend PR #6 implement private versioned CV uploads; original downloads are owner-only attachments. Draft backend PR #8 contains readiness, ClamAV scanning, PDF text diagnostics, AI provider contract and page rendering experiments. Draft frontend PR #7 contains readiness and administrator queue/rejection UI. The drafts still disable submission and approval; they must be adapted to manual review. Full review, sanitized upload/publication, real scanner and browser verification remain pending.
 
-## Review pipeline
+## MVP review pipeline
 
 ```mermaid
 flowchart TD
-    U[Authenticated Tutor uploads CV] --> Q[Private quarantine storage]
-    Q --> S[File security validation]
-    S -->|Unsafe or unreadable| C[Changes required]
-    S -->|Pass| E[Text, image, and QR extraction]
-    E --> A[AI pre-validation]
-    A -->|Issues found| C
-    A -->|Ready for human review| P[Pending admin review]
-    P -->|Rejected| R[Rejected]
-    P -->|Approved| D[Publish admin-approved sanitized copy]
+    U[Upload private CV] --> S[Validate file security]
+    S -->|Unsafe or unreadable| R[Correct and resubmit]
+    S -->|Pass| P[Pending administrator review]
+    P --> M[Admin checks original and prepares separate sanitized PDF]
+    M -->|Unsafe or incomplete| R
+    M -->|Verified sanitized version| A[Admin approves exact version]
+    A --> D[Approved profile and sanitized CV visible to authenticated seekers]
 ```
+
+Manual review must check every page including visible text, images, watermarks, QR codes and embedded links for contact channels, and compare professional information against the profile. If uncertain, reject with a reason rather than publish. An administrator may prepare a separate sanitized PDF manually; verify file security and privacy again before approving the exact version. Never publish the original or unlock contact details before an accepted connection. Record administrator identity, version, decision, reason and timestamp. Important professional edits hide the profile pending re-review.
 
 ## File security validation
 
-Security controls run before AI processing and must include:
+Security controls run before manual review and must include:
 
 - Allowlisted file formats
 - File extension, MIME type, and file-signature validation
@@ -35,7 +35,13 @@ Security controls run before AI processing and must include:
 
 Current upload implementation accepts PDF up to 10 MiB, with extension, MIME and header checks. Additional parsing, malware scanning integration and resource controls are required before review. See [Profile and media contracts](../api/profiles.md).
 
-## AI pre-validation scope
+## MVP privacy and audit
+
+Inform tutors that administrators review private CVs and only a sanitized copy may be published. Restrict originals to owners and authorized reviewers, use attachments rather than inline rendering for untrusted originals, and never log extracted text or personal contact values. No CV content is sent to an AI provider in MVP. Retention and deletion policy remain TBD. Test malformed, unsafe, contact-bearing, image-only and QR-bearing documents, version ownership and publication authorization. A scanner pass alone is not approval.
+
+## Deferred AI design (post-MVP)
+
+### AI pre-validation scope
 
 The review examines extracted text, images, watermarks, and QR codes. It must flag:
 
@@ -52,7 +58,7 @@ The review examines extracted text, images, watermarks, and QR codes. It must fl
 
 AI findings must include a category, confidence, and page or location when available so an administrator can review them efficiently.
 
-## Human-review boundary
+### Human-review boundary
 
 AI must not:
 
@@ -63,7 +69,7 @@ AI must not:
 
 The original CV remains private. The system creates a sanitized public copy, and an administrator compares the source, AI findings, and sanitized copy before approval. Only the administrator-approved sanitized copy may appear on the Tutor detail page.
 
-## Privacy and data handling
+### Future AI privacy and data handling
 
 - The upload flow must explain that the CV is processed using AI and may be published after sanitization and administrator approval.
 - Processing must be limited to CV validation, profile review, and creation of the public sanitized copy.
@@ -71,7 +77,7 @@ The original CV remains private. The system creates a sanitized public copy, and
 - The AI service must not use CV content to train shared models unless a separately approved policy and valid consent permit it.
 - Retention, deletion, third-party processing, and cross-border data-transfer rules remain **TBD** and require legal review for the Vietnamese market.
 
-## Quality and audit requirements
+### Future AI quality and audit requirements
 
 - Store review status, timestamps, rules/model version, findings, administrator decision, and decision reason.
 - Maintain test cases for normal CVs, contact information, obfuscated contact information, QR codes, image-only CVs, malformed files, and false positives.

@@ -50,11 +50,11 @@ Administrators use the shared user identity with role `ADMIN` and no customer pr
 
 These names describe product domains, not confirmed feature implementation. Domain workflows and cross-domain ownership are **TBD** unless documented in [`../domain/`](../domain/user.md).
 
-Authentication, approved Tutor profiles, tutor search/list/details, AI-assisted recommendations, free connection requests, contact unlock after acceptance, connection history, and reviews from connected Tutor Seekers are confirmed MVP requirements. Job postings, formal lesson/session management, tutoring-fee payments, and connection credits are post-MVP. See [Product Scope](../product/scope.md).
+Authentication, approved Tutor profiles, tutor search/list/details, free connection requests, contact unlock after acceptance, connection history, and reviews from connected Tutor Seekers are confirmed MVP requirements. All AI features, job postings, formal lesson/session management, tutoring-fee payments, and connection credits are post-MVP. See [Product Scope](../product/scope.md).
 
-AI tutor recommendations use a conversational experience. The AI may ask follow-up questions and can recommend only administrator-approved Tutor profiles. See [AI Tutor Matching](../domain/ai-matching.md).
+Post-MVP AI tutor recommendations are planned to use a conversational experience. The AI may ask follow-up questions and can recommend only administrator-approved Tutor profiles. See [AI Tutor Matching](../domain/ai-matching.md).
 
-The confirmed MVP design requires AI-assisted CV pre-validation and final administrator approval before publication; neither review service is implemented yet. See [AI-Assisted CV Review](ai-cv-review.md).
+The confirmed MVP design requires manual administrator review and safe sanitized CV publication. No AI dependency is permitted in this workflow. Complete approval services remain unimplemented. See [AI-Assisted CV Review](ai-cv-review.md).
 
 ## Current component boundaries
 

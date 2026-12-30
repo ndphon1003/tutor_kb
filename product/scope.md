@@ -49,20 +49,21 @@ This delivery order does not introduce posting, application or payment dependenc
 
 ## Confirmed MVP scope
 
+**Scope revision (2026-12-30):** All AI features move to post-MVP. Manual review is sufficient for MVP approval only when the administrator verifies a safe sanitized CV. AI availability must not block core flows.
+
 The MVP includes:
 
 1. Registration and sign-in for the separate Tutor and Tutor Seeker account types
 2. Tutor profile creation
-3. AI-assisted CV pre-validation and final administrator approval
+3. Manual administrator CV review and final profile approval
 4. Tutor search
 5. Tutor list/search-results view
 6. Tutor detail view, including the administrator-approved sanitized CV
-7. Conversational AI-assisted tutor recommendations
-8. Free connection requests from Tutor Seekers to Tutors
-9. Tutor acceptance or rejection of connection requests
-10. Contact-information unlock after acceptance
-11. Tutor connection/relationship history
-12. Tutor reviews and ratings submitted by connected Tutor Seekers
+7. Free connection requests from Tutor Seekers to Tutors
+8. Tutor acceptance or rejection of connection requests
+9. Contact-information unlock after acceptance
+10. Tutor connection/relationship history
+11. Tutor reviews and ratings submitted by connected Tutor Seekers
 
 Registration, profile approval, connection requests, accepted connections, and contact-information unlock are free in the MVP. Tutor-paid connections for the later posting flow are planned post-MVP; whether fees use credits remains TBD. See [Monetization](monetization.md).
 
@@ -70,6 +71,7 @@ Registration, profile approval, connection requests, accepted connections, and c
 
 The following capabilities are post-MVP:
 
+- All AI product features, including AI CV pre-validation, conversational recommendations and prediction/ranking using AI
 - Job postings
 - Lesson booking and scheduling
 - Formal tutoring-session management
@@ -80,15 +82,15 @@ The following capabilities are post-MVP:
 
 Online and in-person teaching remain supported discovery attributes in the MVP; excluding booking and session management does not remove either teaching mode.
 
-Confirmed tutor-profile fields, search filters, list content, and detail content are documented in [Tutor](../domain/tutor.md). AI recommendations use a conversational experience and use subject, current level, learning goal, teaching mode, conditional location, budget, availability, professional background, and published reviews to rank 5 suitable Tutors. Recommendations optimize overall suitability and do not need to match every preference completely. The priority order is documented in [AI Tutor Matching](../domain/ai-matching.md); tie-breaking and evaluation criteria remain **TBD**.
+Confirmed tutor-profile fields, search filters, list content, and detail content are documented in [Tutor](../domain/tutor.md). Post-MVP AI recommendations are planned to use a conversational experience and use subject, current level, learning goal, teaching mode, conditional location, budget, availability, professional background, and published reviews to rank 5 suitable Tutors. Recommendations optimize overall suitability and do not need to match every preference completely. The priority order is documented in [AI Tutor Matching](../domain/ai-matching.md); tie-breaking and evaluation criteria remain **TBD**.
 
-AI conversation history and past recommendation results are not stored in the MVP. Only temporary context for the active conversation is maintained.
+No AI conversations or recommendation results are created in the MVP. For the deferred feature, retain the previously agreed temporary-context-only design.
 
 ## Authentication boundary
 
-The following describes confirmed MVP requirements. TUTOR-5 implements local registration and JWT/session authentication, but activation OTP and password recovery remain unimplemented. See [Authentication contract](../api/authentication.md).
+The following describes confirmed MVP requirements. TUTOR-5 implements local registration and JWT/session authentication, and merged activation OTP and password recovery; live SMTP remains unverified. See [Authentication contract](../api/authentication.md).
 
-Tutor Seekers must sign in to use tutor discovery in the MVP, including tutor search, tutor list/search-results, tutor details, and AI-assisted tutor recommendations. Authentication also enables learning history to be retained for the account.
+Tutor Seekers must sign in to use tutor discovery in the MVP, including tutor search, tutor list/search-results, tutor details, with AI-assisted recommendations deferred. Authentication also enables learning history to be retained for the account.
 
 The confirmed MVP credential model uses a unique username and password. Registration requires an email address and a one-time email OTP verification before the account becomes active. Routine sign-in requires only the username and password; activation OTP is not a recurring sign-in factor.
 

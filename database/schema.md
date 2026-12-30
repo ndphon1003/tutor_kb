@@ -52,7 +52,7 @@ Rates and request budgets are exact numeric VND amounts per `HOUR`; nonnegative 
 
 The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`. Only approved profiles qualify for discovery. The backend must validate completeness, ADMIN decisions, safe sanitized publication and important professional changes requiring re-review; it must not overwrite approved CV contents in place.
 
-AI pre-validation remains eventual product direction but is deferred from this foundation. No AI review, extraction, finding, model, prompt or confidence data is stored. The original CV stays private. The foundational manual-review lifecycle above supersedes earlier schema-planning references to an implemented `AI_REVIEW` stage; eventual AI integration is future work.
+AI pre-validation is explicitly post-MVP (scope revision 2026-12-30); the existing manual-review states are the MVP target. No AI review, extraction, finding, model, prompt or confidence data is stored. The original CV stays private. The foundational manual-review lifecycle above supersedes earlier schema-planning references to an implemented `AI_REVIEW` stage; eventual AI integration is future work.
 
 ## Connections and reviews
 

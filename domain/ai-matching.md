@@ -2,7 +2,7 @@
 
 ## Status
 
-**Confirmed MVP capability:** Authenticated Tutor Seekers receive tutor recommendations through a conversation with AI.
+**Confirmed post-MVP direction (deferred 2026-12-30):** Authenticated Tutor Seekers receive tutor recommendations through a conversation with AI.
 
 No AI matching implementation, provider, model, prompt, or ranking algorithm is confirmed by this page.
 
@@ -48,7 +48,7 @@ Each recommended Tutor must include:
 - Whether the listed tutoring rate and availability align with the stated need
 - A link or action to view the full Tutor profile
 
-The MVP does not display a numeric AI match score. A score may be introduced only after its formula, interpretation, and evaluation method are approved and documented.
+The deferred initial AI release does not display a numeric AI match score. A score may be introduced only after its formula, interpretation, and evaluation method are approved and documented.
 
 ## Confirmed connection-history boundary
 
@@ -79,16 +79,16 @@ This priority order guides AI reasoning; it is not a fixed numeric scoring formu
 
 ## Confirmed conversation persistence
 
-- AI conversation history is not persisted in the MVP.
+- AI conversation history is not persisted in the deferred initial AI release. The MVP has no AI conversation capability.
 - Conversation context may be held temporarily only while the current interaction is active so AI can ask and understand follow-up questions.
 - After the interaction ends, the Tutor Seeker cannot reopen the conversation or its previous recommendation results.
-- The MVP does not provide saved AI conversations, conversation search, or recommendation-history screens.
+- The deferred initial AI release does not provide saved AI conversations, conversation search, or recommendation-history screens.
 - Tutor connection history remains persisted and is separate from AI conversation history.
 
 ## Confirmed insufficient-result behavior
 
 - AI returns the eligible recommendations currently available, even when the result contains fewer than 5 Tutors or no Tutors.
-- The MVP does not require an additional explanation, automatic preference-relaxation conversation, or redirect to standard search for an insufficient result.
+- The deferred initial AI release does not require an additional explanation, automatic preference-relaxation conversation, or redirect to standard search for an insufficient result.
 
 ## To be defined
 
