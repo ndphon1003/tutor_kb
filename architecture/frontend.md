@@ -42,7 +42,7 @@ The frontend implements:
 - Signals-based memory-only `AuthStore`, browser restoration, single-flight refresh and one-time recovery/replay
 - Registration/login forms, protected account page, Access Denied, manual restoration retry and logout controls
 
-The `auth` routes are implemented by TUTOR-5. TUTOR-6 adds the guarded `/admin/reference-data` and `/category-selection-demo` screens in [frontend PR #2](https://github.com/ndphon1003/tutor_frontend/pull/2); the demo is memory-only and performs no profile/connection writes. The Admin screen reconciles mutation failures and requires review of stale edits. The customer screen isolates request generations and clears selections on account changes. These changes remain under review. `jobs`, `tutors` and other feature areas remain scaffolded.
+The `auth` routes are implemented by TUTOR-5. TUTOR-6 adds the guarded `/admin/reference-data` and `/category-selection-demo` screens in [frontend PR #2](https://github.com/ndphon1003/tutor_frontend/pull/2); the demo is memory-only and performs no profile/connection writes. The Admin screen reconciles mutation failures and requires review of stale edits. The customer screen isolates request generations and clears selections on account changes. These changes are merged into main; browser acceptance remains pending. `jobs`, `tutors` and other feature areas remain scaffolded.
 
 ## Feature locality
 
