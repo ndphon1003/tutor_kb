@@ -2,7 +2,7 @@
 
 ## Status
 
-TUTOR-5 implements a shared error envelope for controller exceptions, JWT/session validation, CSRF and rejected CORS requests in local source. TUTOR-6 extends the envelope with [Category errors](categories.md) in the pending backend PR; other feature-specific codes remain **TBD**.
+TUTOR-5 implements a shared error envelope for controller exceptions, JWT/session validation, CSRF and rejected CORS requests in local source. TUTOR-6 extends the envelope with [Category errors](categories.md) in the merged backend PR; other feature-specific codes remain **TBD**.
 
 ## Verified current frontend behavior
 
