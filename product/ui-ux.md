@@ -2,6 +2,8 @@
 
 ## Status
 
+Implementation baseline: frontend PR #3 merged the shared style tokens, responsive landing/header/footer and authentication form shell. Own-profile and media forms are also merged (PRs #5–#6). CI passed; browser acceptance, full localization and remaining marketplace screens are unverified.
+
 - **Confirmed:** Tutor Marketplace targets Vietnam and adopts Modern Education as its visual and experience direction (product owner decision, 2026-12-30).
 - **Proposed:** The palette, typography, component treatments, responsive behavior and page layouts below are initial MVP design defaults, not individually approved requirements.
 - **Implementation:** This document records target design only; frontend implementation and visual acceptance have not been verified.
