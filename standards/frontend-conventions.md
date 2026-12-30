@@ -39,41 +39,7 @@ Apply to new and materially changed code. MUST denotes a requirement; SHOULD is 
 ### Naming
 
 - **FE-N01 (MUST):** Use kebab-case files, PascalCase types/classes, camelCase members and variables, UPPER_SNAKE_CASE named constants where appropriate. Use meaningful domain names and plural collection names.
-- **FE-N02 (SHOULD):** Keep existing Angular file style: `category-list.ts`, `category-page.ts`, `category.service.ts`, `category.model.ts`, `category.guard.ts`, `category.store.ts` and matching `.spec.ts`. Use role suffixes for service/store/page classes and existing `app-` selectors. Use an Observable `# Frontend Conventions
-
-## Status
-
-**Confirmed:** `tutor-frontend` currently resolves Angular Core, CLI, and SSR to 22.2.2; TypeScript to 6.0.3; RxJS to 7.8.2; and Vitest to 5.0.4. It uses SCSS and a hybrid feature-based structure of `core`, `shared`, `layouts`, and `features`.
-
-The project declares npm 11.12.1 and Node.js 24.15.0. Angular server output and client hydration are configured. `/account` is client-rendered; the wildcard route is prerendered. See [Frontend architecture](../architecture/frontend.md).
-
-## Placement rules
-
-- Keep feature-specific services, models, and state inside their feature where appropriate.
-- Use `shared` for genuinely reusable cross-feature code.
-- Use `core` for application-wide infrastructure and singleton concerns.
-- Use `layouts` for page shells and layout composition.
-- Verify the current source tree before choosing a concrete path.
-- Treat empty feature, shared, or route directories as scaffolding, not implemented product functionality.
-
-## Verified current patterns
-
-- Current components and layouts use standalone Angular configuration.
-- Current top-level page composition uses lazy `loadComponent` routes.
-- Current authentication state uses Angular Signals.
-- Current route guards and HTTP interceptors use functional APIs.
-- Vitest is the configured unit-test dependency and Angular's unit-test builder is enabled.
-
-These observations describe the current implementation. The rules below establish accepted defaults for new and materially changed code; they do not require migrating existing unaffected features.
-
-## Working rules
-
-- Preserve SSR/SSG compatibility when changing browser-dependent behavior.
-- Keep browser-only APIs behind platform checks or browser-safe services.
-- Do not infer API payloads or business rules; use verified contracts and domain documentation.
-- Update this KB when a new cross-feature convention becomes accepted.
-
- suffix where it aids clarity; signals use ordinary camelCase. Do not mass-rename legacy files.
+- **FE-N02 (SHOULD):** Keep existing Angular file style: `category-list.ts`, `category-page.ts`, `category.service.ts`, `category.model.ts`, `category.guard.ts`, `category.store.ts` and matching `.spec.ts`. Use role suffixes for service/store/page classes and existing `app-` selectors. Use an Observable `$` suffix where it aids clarity; signals use ordinary camelCase. Do not mass-rename legacy files.
 
 ### Architecture
 
