@@ -10,7 +10,7 @@ The Maven Wrapper is configured to use Maven 3.10.0. Versions recorded here desc
 
 ## Repository
 
-**TUTOR-4/TUTOR-5 baseline:** V1–V4 and backend enums establish persistence and authentication. TUTOR-6 adds V5–V6 Category migrations and shared JDBC-based catalog services in [backend PR #4](https://github.com/ndphon1003/tutor_backend/pull/4); review and live deployment remain pending. See [Database schema](../database/schema.md) and [authentication](../api/authentication.md).
+**TUTOR-4/TUTOR-5 baseline:** V1–V4 and backend enums establish persistence and authentication. TUTOR-6 adds V5–V6 Category migrations and shared JDBC-based catalog services in [backend PR #4](https://github.com/ndphon1003/tutor_backend/pull/4); merged into main; live deployment remains pending. See [Database schema](../database/schema.md) and [authentication](../api/authentication.md).
 
 `tutor-backend`
 
