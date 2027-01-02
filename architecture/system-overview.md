@@ -2,7 +2,7 @@
 
 ## Status
 
-TUTOR-4 establishes the locally verified database foundation; TUTOR-5 implements local authentication in backend and frontend. The live Supabase migration state, browser acceptance and production deployment are unverified. Own-profile and private media services are merged; manual approval is merged; discovery is merged; connection and review services remain incomplete; AI is deferred. See [Database schema](../database/schema.md) and [Authentication](../api/authentication.md).
+TUTOR-4 establishes the locally verified database foundation; TUTOR-5 implements local authentication in backend and frontend. The live Supabase migration state, browser acceptance and production deployment are unverified. Own-profile and private media services are merged; manual approval is merged; discovery is merged; connection services are merged; review services remain incomplete; AI is deferred. See [Database schema](../database/schema.md) and [Authentication](../api/authentication.md).
 
 ## Current architecture
 

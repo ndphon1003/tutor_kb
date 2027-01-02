@@ -6,7 +6,7 @@
 
 **Planned later flow:** A Tutor Seeker publishes a tutoring post and Tutors initiate applications or connection requests in response. See [Tutoring posts](job.md).
 
-Connection request feature services remain unimplemented. TUTOR-6 retargets the persistence references to the unified [Category catalog](category.md); `current_proficiency` and teaching mode remain separate, existing references stay readable, and new or changed references must target available ITEMs of the correct root. TUTOR-6 does not implement the request workflow.
+Connection request feature services are merged with passing CI. See [Connection API](../api/connections.md) for implementation and verification details. TUTOR-6 retargets the persistence references to the unified [Category catalog](category.md); `current_proficiency` and teaching mode remain separate, existing references stay readable, and new or changed references must target available ITEMs of the correct root. TUTOR-6 does not implement the request workflow.
 
 ## Scope
 

@@ -4,7 +4,7 @@
 
 **Confirmed product capability:** A Tutor Seeker account keeps a history of tutor relationships.
 
-No session or learning-history implementation is confirmed by this page.
+Accepted connection history is implemented for both parties, paginated newest first. See [Connection API](../api/connections.md). No lesson/session implementation is included.
 
 Formal lesson booking, scheduling, attendance, completion, cancellation, and dispute handling are explicitly post-MVP. The MVP history represents accepted Tutor connections, not verified lessons.
 
@@ -22,12 +22,12 @@ This is connection/relationship history. A record alone does not prove that a tu
 
 ## To be defined
 
-- Whether the same tutor can be selected more than once
+- Repeat accepted connections are supported; each accepted request creates a distinct history entry.
 - Removal, cancellation, and reselection behavior
 - Post-MVP session fields, statuses, and lifecycle
 - Post-MVP attendance and completion confirmation
 - History fields, sorting, filtering, and retention
-- Whether tutors can view corresponding history
+- Both parties can view their own accepted connection history.
 - Whether administrators can access history and under what conditions
 - Cancellation, rescheduling, absence, and dispute behavior
 - AI access to connection history follows the explicit-request rule in [AI Tutor Matching](ai-matching.md)

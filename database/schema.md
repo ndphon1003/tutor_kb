@@ -4,7 +4,7 @@
 
 **TUTOR-4 migrations are implemented in local backend source and verified on PostgreSQL 17. TUTOR-6 adds source-controlled V5–V6 Category migrations; verification of the current revision is tracked separately. Live Supabase deployment is not verified.**
 
-The accepted design is recorded in [TUTOR-4](https://nguyenphon1003.atlassian.net/browse/TUTOR-4?focusedCommentId=10002). TUTOR-5 now implements [authentication](../api/authentication.md) against this foundation without changing the migrations. Own-profile editing and private media are merged without new migrations; manual approval and CV replacement are merged without new migrations; discovery is merged without a new migration; connection services remain incomplete.
+The accepted design is recorded in [TUTOR-4](https://nguyenphon1003.atlassian.net/browse/TUTOR-4?focusedCommentId=10002). TUTOR-5 now implements [authentication](../api/authentication.md) against this foundation without changing the migrations. Own-profile editing and private media are merged without new migrations; manual approval and CV replacement are merged without new migrations; discovery is merged without a new migration; connection services are merged, including V7 durable email outbox.
 
 The [Confluence Database Schema Version 01](https://nguyenphon1003.atlassian.net/wiki/spaces/TUTOR/pages/950277/Tutor+Marketplace+Database+Schema+Version+01) confirms table relationships, shared user/profile/credential keys, generated unique identity normalization and string-valued Java enums. TUTOR-5's JPA mappings cover the five identity/credential/session/customer-profile tables it uses; deferred feature tables remain defined by Flyway.
 
@@ -56,12 +56,14 @@ AI pre-validation is explicitly post-MVP (scope revision 2026-12-30); the existi
 
 ## Connections and reviews
 
+- V7 adds `connection_email_outbox`: one job per status event and recipient, FK-backed, retry timestamp, attempts, claim token/lease, sent timestamp. Runtime SELECT/INSERT/UPDATE only; no public access. SMTP delivery is at-least-once.
+
 - `connection_request`: seeker/Tutor profile FKs, subject, grade/current proficiency, learning goal, mode, conditional location, required availability text, budget range/unit, optional message, status and temporal fields.
 - `connection_request_status_event`: append-only transitions and actor/system attribution.
 - `tutor_connection`: append-only accepted relationship; unique source request and pair-consistent FK. Multiple accepted connections per pair are allowed.
 - `review`: matching accepted-connection/pair reference, integer rating 1–5, optional text, audit timestamps. One review per pair across repeat connections. Valid reviews publish immediately and edits preserve row count. Arithmetic average/count are derived; no reviews means absent average.
 
-There is no `connection_request_availability` table. The pending-pair partial unique index uses `PENDING`; the request deadline defaults to seven days. Backend services must lock/check deadlines and lifecycle, serialize pair cooldown checks, enforce the 30-day rejection cooldown, and accept/create history atomically. A connection FK proves pair ownership, not valid request acceptance. In-person location validation, contact-channel detection, contact unlock, expiry processing and email delivery remain backend feature responsibilities.
+There is no `connection_request_availability` table. The pending-pair partial unique index uses `PENDING`; the request deadline defaults to seven days. Merged ConnectionService locks/checks deadlines and lifecycle, serializes pair cooldown checks, enforces the 30-day rejection cooldown, and accepts/creates history atomically. A connection FK proves pair ownership, not valid request acceptance. In-person location validation, basic contact-pattern rejection, contact unlock, expiry processing and durable email delivery are implemented; live SMTP and comprehensive contact-channel detection are unverified.
 
 ## Enum and integrity policy
 
