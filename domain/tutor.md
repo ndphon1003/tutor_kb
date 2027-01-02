@@ -4,9 +4,9 @@
 
 **Confirmed product scope:** Tutor is a customer account type. Tutor search, tutor list/search-results, and tutor details are required MVP capabilities; AI-assisted recommendations are post-MVP for the Vietnamese market.
 
-Tutor registration creates an incomplete draft profile. Own profile editing and private avatar/CV upload are merged and passed CI. Manual approval and version-specific CV replacement are merged with passing CI. Certificates/achievements and discovery remain incomplete. See [Profile and media contracts](../api/profiles.md).
+Tutor registration creates an incomplete draft profile. Own profile editing and private avatar/CV upload are merged and passed CI. Manual approval and version-specific CV replacement are merged with passing CI. Discovery is merged; certificates/achievements and connection/review actions remain incomplete. See [Profile and media contracts](../api/profiles.md).
 
-**TUTOR-4 foundation:** Local migrations now represent profile data, VND-per-hour rate ranges, recurring weekly availability, CV versions and manual administrator approval. AI review persistence is deferred. The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`, with initial submission moving directly to administrator review. AI review is explicitly post-MVP. See [Database schema](../database/schema.md) for the implemented persistence boundary; live deployment and discovery remain pending.
+**TUTOR-4 foundation:** Local migrations now represent profile data, VND-per-hour rate ranges, recurring weekly availability, CV versions and manual administrator approval. AI review persistence is deferred. The foundation uses `DRAFT`, `PENDING_ADMIN_REVIEW`, `APPROVED`, `REJECTED`, `SUSPENDED`, with initial submission moving directly to administrator review. AI review is explicitly post-MVP. See [Database schema](../database/schema.md) for the implemented persistence boundary; live deployment remains pending.
 
 ## Scope
 
@@ -64,7 +64,7 @@ The tutor list/search-results view displays:
 
 The tutor detail view displays all confirmed public tutor-profile information, including the administrator-reviewed CV. Private contact information must not be exposed on either the list or detail view.
 
-Filter operators, sorting, pagination, default ranking, empty-state behavior, and the exact list-card layout remain **TBD**.
+Current implementation: exact selectable leaf IDs, AND across filters, inclusive overlapping VND/hour ranges, minimum experience/rating, full weekly-window containment, 20 results per page by default (maximum 50), stable UUID default order and selectable rate/experience/rating sorts. See [Discovery API](../api/discovery.md). These are implementation defaults, not separately approved ranking requirements.
 
 Only administrator-approved tutor profiles appear publicly or in tutor discovery. Approved profiles display a verification badge. Verification status is therefore not exposed as a search filter.
 
@@ -103,14 +103,14 @@ Rejection reasons, resubmission rules, suspension reasons, appeal behavior, revi
 
 - CV upload formats, size, retention, storage and AI provider
 - Actual populated legacy-data mapping decisions if preflight rejects a row; future profile-specific selection behavior. The approved initial Subject, Learning Level and Location datasets and source are in [Reference Categories](category.md).
-- Discovery filtering, sorting, pagination and ranking details
+- Future discovery ranking improvements and browser usability validation
 - In-person travel-distance rules
 - Review evidence, rejection/resubmission and suspension details beyond confirmed rules
 - Post-MVP AI review persistence, execution and integration design
 
 The rate, weekly availability, teaching modes, profile ownership and foundational approval states are already defined in [Database schema](../database/schema.md). No matching algorithm is approved; see [AI matching](ai-matching.md) for confirmed inputs and outputs.
 
-Tutor subject and learning-level associations are independent; no fixed compatibility mapping is approved. New catalog references must satisfy [Reference Categories](category.md); profile editing is implemented after TUTOR-6; discovery is pending.
+Tutor subject and learning-level associations are independent; no fixed compatibility mapping is approved. New catalog references must satisfy [Reference Categories](category.md); profile editing and discovery are implemented after TUTOR-6.
 
 ## Related domains
 

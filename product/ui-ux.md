@@ -68,3 +68,7 @@ Use the existing Angular/SCSS architecture. Start with shared design tokens and 
 Implement the core user flows before expanding the design system. Verify new or materially changed screens on mobile and desktop, including keyboard navigation, Vietnamese text, validation and asynchronous states. Defer nonessential visual polish and advanced components until core MVP flows work. These guidelines do not waive existing engineering, security or testing rules.
 
 Detailed wireframes, final brand identity, exact breakpoints and component specifications remain TBD.
+
+## Discovery implementation evidence
+
+Frontend PR #8 merged with passing CI. `/tutors` and `/tutors/:id` use Vietnamese labels, structured filters, responsive stacked layout, verification indicator, authenticated detail avatar and sanitized CV download. Connection CTA, review content and certificates remain pending; mobile collapsible filters and browser acceptance are not verified.
